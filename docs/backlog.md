@@ -33,7 +33,7 @@ Items are ordered by what the rest of the app needs first. Storage and accounts 
 | ID | Item | User story | Size | Depends on |
 |---|---|---|---|---|
 | B-18 | Search for users, post titles and topics (not the words spoken in recordings) | none (extra) | M | B-11, B-12 |
-| B-19 | Discover page: recent original posts only from people the user does not follow, each with a Follow button next to the speaker. Home is for listening to people you already know; Discover is for finding new people to follow | US-11 | S | B-13, B-14 |
+| B-19 | Dropped in Sprint 3 (see section 6). Discover page: recent original posts only from people the user does not follow, each with a Follow button next to the speaker. Home is for listening to people you already know; Discover is for finding new people to follow | US-11 | S | B-13, B-14 |
 | B-20 | Report a post with a written reason, which the team reviews by hand | none (extra) | S | B-08 |
 | B-21 | Testing: check every acceptance criterion in US-01 to US-12, run a usability test with 3 new users, and check keyboard and screen reader use | US-01 to US-12 | L | B-01 to B-17 |
 | B-22 | Fix the problems found in testing | US-01 to US-12 | M | B-21 |
@@ -56,3 +56,13 @@ Items are ordered by what the rest of the app needs first. Storage and accounts 
  
 - [x] Sprint 2 items added to the board
 - [x] Sprint 3 items added to the board
+
+## 6. Changes during the project
+
+| ID | Change | Why |
+|---|---|---|
+| B-18, B-20 | Search and reporting a post were built early, on 15 November in Sprint 2, together with the website (commits 6f66963 and d007890). Reports go to a moderator (FR-30). | They were small once the posts and users existed, and the high-fidelity design already had a search screen. |
+| B-19 | Discover was dropped and will not be built. | Search, the topic pages and the follower lists already let people find new speakers, so Sprint 3 time went to testing and the final report instead. |
+| B-25 | Added and done in Sprint 2: likes and listen counts on every post (FR-26, FR-27). | They were in Rayyan's high-fidelity design, and the website was built to match it. |
+| B-26 | Added and done in Sprint 2: the Activity page with new replies and followers, and optional browser notifications while the app is open (FR-28). | Same as B-25. Notifications sent when the app is closed are still out of scope. |
+| B-27 | Added and done in Sprint 2: the Settings page (edit profile, change password, autoplay, default speed, notifications) (FR-31). | Same as B-25. |
