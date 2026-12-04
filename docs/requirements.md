@@ -169,11 +169,11 @@ These are the seven foundation features from the project brief, plus the parts o
 
 **Only if time allows (Sprint 3)**
 
-These are built only after everything above works and has been tested:
+These were planned only after everything above works and has been tested:
 
-- Search for users, post titles, and topics (not the words spoken in recordings).
-- A Discover page that lists recent original posts from people the user does not follow.
-- Reporting a post with a written reason, which the team can review by hand.
+- Search for users, post titles, and topics (not the words spoken in recordings). Built, see FR-29.
+- Reporting a post with a written reason, which a moderator reviews by hand. Built, see FR-30.
+- A Discover page that lists recent original posts from people the user does not follow. Dropped in Sprint 3 (section 7).
 
 **Out of scope**
 
@@ -223,6 +223,9 @@ The project brief lists advanced features that would take far more than one seme
 | FR-26 | Likes | A logged-in user can like and unlike any original post or reply that has not been deleted, at most once each, and every post shows its number of likes and whether the user liked it, by more than color. | None (added from the high-fidelity design) |
 | FR-27 | Listens | Every post shows how many times it has been played, and the count goes up by one the first time someone starts playing it on a page. | None (added from the high-fidelity design) |
 | FR-28 | Activity | The Activity page lists replies other users made to the user's posts and users who started following them, newest first, and the bell shows when there is something new. If the user turns on notifications in Settings and the browser allows them, a browser notification also appears while VoiceThread is open. | None (added from the high-fidelity design) |
+| FR-29 | Search | A user can search with up to 50 characters and see matching users, original post titles, and topics, but not the words spoken in recordings. | None (extra, backlog B-18) |
+| FR-30 | Reports | A user can report any post that has not been deleted with a reason of 5 to 500 characters, and only a moderator can see open reports and mark them resolved. | None (extra, backlog B-20) |
+| FR-31 | Accounts | A logged-in user can change their password by giving the current one and a new one of at least 8 characters that is different, after which their other sessions are logged out. | US-01 |
 
 ## 6. Non-functional requirements
 
