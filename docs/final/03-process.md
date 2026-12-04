@@ -1,0 +1,68 @@
+# 3. Development Process
+
+Status: draft. The Sprint 3 results (stand-ups, review, retrospective and the Sprint 3 metrics) are added on 9 and 10 December.
+
+## 3.1 Our Agile method
+
+We used Scrum in three sprints of about one month each, one per course deliverable, with a Kanban board on GitHub Projects to track the work. The instructor was the Product Owner, and the Scrum Master rotated every sprint so each of us could try the role: Amin in Sprint 1, Yaqoob in Sprint 2 and Omar in Sprint 3. The other members were the development team.
+
+| Event | How we ran it |
+|---|---|
+| Sprint planning | At the start of each sprint the Scrum Master split the deliverable into cards, and the team agreed an owner, a branch and a reviewer for each one. From Sprint 2 the plan was written in a "who does what" document and in the planning minutes. |
+| Stand-ups | At least twice a week, in person or on a Discord call, 15 to 30 minutes. Each member said what they had done, what they would do next and what was blocking them. The note-taker recorded it in the stand-up log, and from Sprint 2 we took a photo as proof. |
+| Sprint review | In Sprints 1 and 2 the work was reviewed through pull request reviews and the last stand-up rather than a separate meeting. In Sprint 3 the review is held on 9 December, on the assembled report. |
+| Retrospective | At the end of each sprint we collected what went well, what went badly and what to change. In Sprint 2 each member sent written notes on 17 November. The changes were carried into the next sprint's plan (section 3.4). |
+
+A card was done when its work was merged into `main` through a pull request that another member had reviewed, and the card was moved to Done.
+
+## 3.2 How each sprint went
+
+| | Sprint 1 | Sprint 2 | Sprint 3 |
+|---|---|---|---|
+| Dates | 8 to 16 October | 17 October to 17 November | 18 November to 11 December |
+| Scrum Master | Amin | Yaqoob | Omar |
+| Goal | Assignment 1: requirements, initial design, wireframes and backlog | Assignment 2: architecture report, UML, high-fidelity design, ethics statement, and the working website | Final report, testing with real users, and documentation |
+| Planning | No single planning meeting. The work was agreed over six early meetings, and the Scrum Master assigned one package to each member on 11 October. | Planning meeting on 10 November with an owner, branch and reviewer for every deliverable, and a folder pull request merged first. | Plan sent to the team on 2 December, roles confirmed at the planning meeting (fill in the date), folders and board set up on 4 December. |
+| Stand-ups | 8 (the first 6 written from memory) | 5, each with a photo | (fill in) |
+| Cards | 15 planned, 15 done | 22 document cards and 17 website cards, all done | (fill in) |
+| Pull requests merged | 21 | 21 | (fill in) |
+| What happened | All five packages were merged on 12 October, the last day. Until 11 October only one member had pushed anything. | The class diagram was merged on 10 November so the other diagrams could use its names. Most other work was merged on 17 November, the last day. The website was built on 15 and 16 November. | (fill in) |
+
+The pattern in the first two sprints was the same: the plan was clear, but most work stayed on members' own computers and reached GitHub in the last one or two days. The full numbers are in `docs/process/sprint-3/metrics.md`.
+
+## 3.3 Roles and how well they worked
+
+The rotating Scrum Master worked well for learning, because each of us saw the sprint from the organiser's side once. It also meant each sprint started with someone new to the role, who had to learn the records and the board while running the sprint.
+
+- Sprint 1 (Amin): Amin set up the repository, the board, the contribution guide and every process template, which is why he has 46 of the team's 68 commits in Sprint 1. Because he set the structure early, the later sprints could copy it. The cost was that the process records depended on one person.
+- Sprint 2 (Yaqoob): Yaqoob ran a real planning meeting, kept the stand-up log with photos and wrote the velocity analysis. In the sprint review he noted that assigning work, answering repeated questions and chasing reviews took much of his time, and that agreed work was often not committed until the last days, even after reminders.
+- Sprint 3 (Omar): Omar used the lessons from the first two sprints: the plan named the branch, files, commit messages and reviewer for every task, the board was cleaned before the sprint, and the dependencies were merged first (section 3.4). (Add how it went after the retrospective.)
+
+Development roles followed each member's strengths and stayed fairly stable across the sprints. Amin led the code, Yaqoob the architecture and process records, Omar the requirements and class diagram, Yousif the user stories, sequence diagram and testing, Rayyan the wireframes and design, and Layla the backlog, ethics and burndown. This made each person the expert on their part, but it also meant a card was often blocked until one particular person finished.
+
+The Product Owner role was the weakest. We did not send our questions to the instructor in Sprint 1 (the card was removed on 12 October), and no Product Owner feedback was recorded in Sprint 2, so we made product decisions such as dropping Discover ourselves.
+
+## 3.4 Challenges with Agile and how we dealt with them
+
+| Challenge | Where it showed | What we did |
+|---|---|---|
+| Work was kept local and committed at the end | Sprint 1: only one member had pushed by 11 October. Sprint 2: most pull requests merged on 17 November. | Sprint 2 asked for presentable work by stand-up 3. Sprint 3 opens the folder and requirements pull requests on the first day and sets a draft date of 6 December, two days before reviews. |
+| Exams and assignments in other courses | Impediment 4 in Sprint 1 and the Sprint 2 velocity analysis | The Sprint 2 velocity analysis proposed a lighter load in exam weeks. By Sprint 3 the website was already built, so the remaining work is testing and writing, split into small sections with their own deadlines. |
+| Work that had to be done in order | Sprint 2: the sequence and component diagrams needed the class diagram's names first. | The class diagram was put first with a "merged by day 3" target. In Sprint 3, the requirements and class diagram changes went first for the same reason. |
+| Reviews missing or late | Half of the pull requests in Sprints 1 and 2 were merged without a review (metrics). Finished work waited for review on the last day of Sprint 2. | Fixed review pairs from Sprint 2, a review-assignee scheme agreed at Sprint 2 stand-up 5, and a "review within a day" rule in Sprint 3. |
+| The board did not match the work | The 17 website cards stayed in To do for three weeks after the code was merged. | The Sprint 3 Scrum Master moved them before the sprint, and every pull request now says "Closes #card" so the card moves by itself. |
+| Records written late | Sprint 1 meetings written from memory; Sprint 2 stand-ups 2 and 3 committed days later | The note-taker commits the log and photo on the same day. |
+| The design changed while building | Likes, listens, notifications and search were in Rayyan's high-fidelity design but not in the requirements. | We updated the requirements (FR-26 to FR-31) and the class diagram in Sprint 3 and recorded the change, instead of leaving the documents out of date. |
+
+## 3.5 Tools
+
+| Tool | What we used it for |
+|---|---|
+| GitHub repository | All documents and code, one branch per task (`name/short-task`), commit messages starting with a type such as `docs:` or `feat:` |
+| Pull requests | Every change reached `main` through a pull request with a reviewer, and the review comments are our record of peer review |
+| GitHub Projects board | The Kanban board (To do, In progress, In review, Done), with milestones for each sprint and screenshots at the start, middle and end of each sprint |
+| Discord and WhatsApp | Discord for online stand-ups and working sessions, WhatsApp for quick messages and reminders |
+| Figma | Wireframes and the high-fidelity design |
+| Mermaid | UML diagrams written as text in the repository, so GitHub draws them and changes show in the pull request |
+| Node.js, React, Express, SQLite | The website and its automated API tests (`node --test`) |
+| AI assistants | Allowed by the course. We used them to help draft and check documents and code, and `CLAUDE.md` in the repository tells them our conventions. Their output went through the same branches and pull requests as everything else. |
