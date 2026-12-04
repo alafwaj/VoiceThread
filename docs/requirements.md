@@ -1,7 +1,7 @@
 # VoiceThread — Requirements
 
-> **Status:** sections 1 to 6 drafted. Not yet reviewed by the instructor.
-> **Owners:** Package 1 writes sections 1 to 3. Package 2 writes sections 4 to 6.
+> **Status:** updated in Sprint 3 to match the final app. Section 7 lists what changed and why.
+> **Owners:** Package 1 writes sections 1 to 3. Package 2 writes sections 4 to 7.
 
 ## 1. Product overview
 
@@ -239,3 +239,13 @@ The project brief lists advanced features that would take far more than one seme
 | NFR-06 | Reliability | No reply is ever saved without a valid parent post, and a failed upload leaves no half-saved post or orphaned audio file. |
 | NFR-07 | Compatibility | Every feature works in the current versions of Chrome and Edge on Windows. |
 | NFR-08 | Maintainability | A team member who has not seen the project can get it running on their own computer in under 15 minutes by following the README. |
+
+## 7. How the requirements changed
+
+| When | What changed | Why |
+|---|---|---|
+| Assignment 1 (12 October) | First version: scope, FR-01 to FR-24, NFR-01 to NFR-08, written from the user stories US-01 to US-12. FR-25 was added after the review of pull request #20. | Every foundation feature in the project brief needed a requirement that could be tested. |
+| Sprint 1 (17 October) | The open questions for the instructor were removed. | The team leader asked for them to be taken out of the document. |
+| Sprint 2 (November) | Reporting a post now goes to a moderator instead of "the team", and users have a member or moderator role. | The class diagram needed one clear rule for who can see and resolve reports. |
+| Sprint 2 (15 November) | Likes, listen counts, an Activity page, search and a Settings page were built (commit d007890). | Rayyan's high-fidelity design in Figma had them, and the website was built to match it. |
+| Sprint 3 (December) | FR-26 to FR-31 were added, notifications while the app is open moved into scope, and Discover (B-19) was dropped. | The requirements have to describe the app we built so the tests can be traced to them. Discover was dropped because Search and the topic pages already let people find new speakers, and the time went to testing instead. |
