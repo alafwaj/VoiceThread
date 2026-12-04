@@ -165,6 +165,7 @@ These are the seven foundation features from the project brief, plus the parts o
 - Bookmarking posts and copying a share link to a post.
 - Saving everything (accounts, posts, audio, follows, bookmarks) so it survives a refresh or a server restart.
 - A web interface that works on desktop and on phone-sized screens, run locally on the demo laptop.
+- Likes and listen counts on every post, and an Activity page that shows new replies to your posts and new followers. These were added in Sprint 2 from the high-fidelity design (section 7).
 
 **Only if time allows (Sprint 3)**
 
@@ -184,7 +185,7 @@ The project brief lists advanced features that would take far more than one seme
 - Moderation beyond a simple report: automatic or machine-learning moderation, automated flagging, reports marked at a timestamp, community moderators.
 - Extra engagement: audio reactions, bookmarking a moment inside a recording, sharing a clip of a recording, offline download, podcast export.
 - Advanced tree extras: highlighted "interesting paths" and waveform previews on each reply.
-- Anything outside the brief: mobile apps, live audio rooms, direct messages, notifications, and online hosting.
+- Anything outside the brief: mobile apps, live audio rooms, direct messages, notifications sent when VoiceThread is closed (email or push from a server), and online hosting.
 
 ## 5. Functional requirements
 
@@ -219,6 +220,9 @@ The project brief lists advanced features that would take far more than one seme
 | FR-23 | Sharing | A user can copy a link to any original post or reply, and opening the link shows its thread with that recording highlighted. | US-12 |
 | FR-24 | Storage | Accounts, original posts, replies, audio, follows, and bookmarks are still there after the page is refreshed or the server is restarted. | US-01, US-04, US-07, US-11, US-12 |
 | FR-25 | Conversation tree | From a selected post in the tree, the user can move to the post it answers and to any of its replies. | US-09 |
+| FR-26 | Likes | A logged-in user can like and unlike any original post or reply that has not been deleted, at most once each, and every post shows its number of likes and whether the user liked it, by more than color. | None (added from the high-fidelity design) |
+| FR-27 | Listens | Every post shows how many times it has been played, and the count goes up by one the first time someone starts playing it on a page. | None (added from the high-fidelity design) |
+| FR-28 | Activity | The Activity page lists replies other users made to the user's posts and users who started following them, newest first, and the bell shows when there is something new. If the user turns on notifications in Settings and the browser allows them, a browser notification also appears while VoiceThread is open. | None (added from the high-fidelity design) |
 
 ## 6. Non-functional requirements
 
