@@ -1,6 +1,7 @@
 // One original post or reply, laid out like Rayyan's Figma: the speaker and
 // date, the player, then likes, replies and share on the left and listens on
-// the right. Bookmark, report and delete are in the "more" menu (⋯).
+// the right (FR-26, FR-27). Bookmark, report and delete are in the "more"
+// menu (⋯), and delete is shown only to the author (FR-11).
 // Every icon button has a text label for screen readers (NFR-03).
 import { useEffect, useRef, useState } from 'react';
 import { api, audioUrl, shortDate } from '../api.js';

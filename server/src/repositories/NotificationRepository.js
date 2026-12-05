@@ -1,4 +1,4 @@
-// Builds the activity list for the bell from existing data: replies to the
+// Builds the activity list for the bell (FR-28) from existing data: replies to the
 // user's posts and people who started following them. Nothing extra is stored.
 import { db } from '../db.js';
 
