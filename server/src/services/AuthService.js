@@ -1,4 +1,4 @@
-// Accounts and sessions (FR-01 to FR-03, NFR-04).
+// Accounts and sessions (FR-01 to FR-03, FR-31, NFR-04).
 import { scryptSync, randomBytes, timingSafeEqual } from 'node:crypto';
 import { UserRepository } from '../repositories/UserRepository.js';
 import { SessionRepository } from '../repositories/SessionRepository.js';

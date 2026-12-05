@@ -1,5 +1,6 @@
 // Settings, as in Rayyan's Figma: Account, Playback, Notifications, About,
-// and Log out. Every row works; nothing here is decoration.
+// and Log out. Every row works. Changing the password is FR-31; playback and
+// notification choices are saved in this browser (settings.js).
 import { useState } from 'react';
 import { api } from '../api.js';
 import { go, linkTo } from '../router.js';

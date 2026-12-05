@@ -1,4 +1,5 @@
-// The bell: replies to my posts and new followers, newest first.
+// The Activity page behind the bell (FR-28): replies to my posts and new
+// followers, newest first.
 import { useEffect, useState } from 'react';
 import { api, shortDate } from '../api.js';
 import { linkTo } from '../router.js';

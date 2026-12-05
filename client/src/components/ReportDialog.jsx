@@ -1,4 +1,4 @@
-// Report a post with a written reason (backlog B-20, an extra).
+// Report a post with a written reason (FR-30, backlog B-20).
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 

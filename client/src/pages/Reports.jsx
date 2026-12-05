@@ -1,4 +1,4 @@
-// Open reports, for moderators only (backlog B-20, an extra).
+// Open reports, for moderators only (FR-30, backlog B-20).
 import { useCallback, useEffect, useState } from 'react';
 import { api, timeAgo } from '../api.js';
 import { linkTo } from '../router.js';

@@ -1,4 +1,5 @@
-// /api/topics: public and read only, so no login check (component.md).
+// /api/topics: public and read only (FR-19). The login is optional: app.js puts
+// optionalAuth in front, so a logged-in user still sees their likes and bookmarks.
 import { Router } from 'express';
 import { TopicService } from '../services/TopicService.js';
 
