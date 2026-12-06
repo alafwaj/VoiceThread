@@ -107,7 +107,7 @@ Recording rules, checked by `checkRecording()` in `PostService` for posts and re
 
 - A file must be attached, in WebM, Ogg or MP4 audio.
 - It can be at most 10 MB. The upload is stopped at 10 MB before it reaches the service (`server/src/routes/upload.js`).
-- `durationSeconds` must be 30 to 300 seconds. The browser measures the length while recording. The server checks the number but does not read the length from the file itself yet (backlog B-05).
+- `durationSeconds` must be 30 to 300 seconds. The server lets one extra second through (up to 301), because the browser's timer can stop a moment after 300, and saves anything over 300 as 300. The browser measures the length while recording. The server checks the number but does not read the length from the file itself yet (backlog B-05).
 
 Extra rules for an original post: a title of 1 to 100 characters, a description of at most 500, and 1 to 3 topics from the topic list. A reply has no title or topics, and the post it answers must exist (`404`) and not be deleted (`400`).
 

@@ -84,7 +84,7 @@ test('FR-02 and FR-03: log in by username or email, log out ends the session', a
   assert.equal((await c('GET', '/posts/feed')).status, 401, 'pages that need an account refuse');
 });
 
-test('Settings: change password checks the old one and logs out other devices', async () => {
+test('FR-31: change password checks the old one and logs out other devices', async () => {
   const other = client();
   await other('POST', '/auth/login', { usernameOrEmail: 'omar', password: 'password1' });
   assert.equal((await omar('POST', '/auth/password', { currentPassword: 'nope', newPassword: 'newpassword1' })).status, 400);
@@ -181,7 +181,7 @@ test('FR-22: bookmarks are private and newest first', async () => {
   assert.deepEqual((await omar('GET', '/bookmarks')).body.posts.map((p) => p.id), [rootId]);
 });
 
-test('Likes and listens are real counts', async () => {
+test('FR-26 and FR-27: likes and listens are real counts', async () => {
   assert.equal((await omar('POST', `/posts/${rootId}/like`)).body.post.likeCount, 1);
   await omar('POST', `/posts/${rootId}/like`);
   const liked = (await amin('POST', `/posts/${rootId}/like`)).body.post;
@@ -196,7 +196,7 @@ test('Likes and listens are real counts', async () => {
   assert.equal(t.liked, true);
 });
 
-test('B-18: search finds users, post titles and topics', async () => {
+test('FR-29: search finds users, post titles and topics', async () => {
   const r = (await omar('GET', '/search?q=first')).body;
   assert.deepEqual(r.posts.map((p) => p.id), [rootId]);
   assert.equal((await omar('GET', '/search?q=ami')).body.users[0].username, 'amin');
@@ -205,14 +205,14 @@ test('B-18: search finds users, post titles and topics', async () => {
   assert.equal((await client()('GET', '/search?q=a')).status, 401);
 });
 
-test('Notifications show replies to my posts and new followers', async () => {
+test('FR-28: notifications show replies to my posts and new followers', async () => {
   const list = (await amin('GET', '/notifications')).body.notifications;
   assert.ok(list.some((n) => n.type === 'reply' && n.username === 'omar' && n.parentId === rootId));
   assert.ok(list.some((n) => n.type === 'follow' && n.username === 'omar'));
   assert.ok(!list.some((n) => n.username === 'amin'), 'my own replies are not notifications');
 });
 
-test('B-20: reports, and only moderators can list them', async () => {
+test('FR-30: reports, and only moderators can list them', async () => {
   assert.equal((await omar('POST', '/reports', { postId: rootId, reason: 'Spam content' })).status, 201);
   assert.equal((await omar('GET', '/reports')).status, 403);
 });
