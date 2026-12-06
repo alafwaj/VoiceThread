@@ -88,6 +88,10 @@ export default function Record({ replyToId }) {
   }
 
   async function start() {
+    // Re-Record: stop the preview first, so it does not play over the new recording.
+    preview.current?.pause();
+    setPreviewing(false);
+    setPreviewAt(0);
     setMicError('');
     setError('');
     const type = pickType();

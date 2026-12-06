@@ -1,7 +1,7 @@
 // Report a post (FR-30, backlog B-20), laid out like the Figma "Report a post"
 // frame: a full screen with a few reasons to pick from and optional details.
 // The server still gets one written reason of 5 to 500 characters, made from
-// the choice and the details.
+// the choice and the details, for example "Reported as: Spam".
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { ArrowLeftIcon } from './Icons.jsx';
@@ -29,7 +29,9 @@ export default function ReportDialog({ postId, onClose, onDone }) {
     setBusy(true);
     setError('');
     try {
-      await api('POST', '/reports', { postId, reason: extra ? `${choice}: ${extra}` : choice });
+      // "Spam" alone is under 5 characters, so the reason always starts with "Reported as:".
+      const reason = `Reported as: ${choice}${extra ? `. ${extra}` : ''}`;
+      await api('POST', '/reports', { postId, reason });
       onDone();
     } catch (err) {
       setError(err.message);
