@@ -1,4 +1,4 @@
-// Search (backlog B-18), as in Rayyan's "Search bar" screen: a back button and
+// Search (FR-29, backlog B-18), as in Rayyan's "Search bar" screen: a back button and
 // a round search box at the top. Finds users, post titles and topics.
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';

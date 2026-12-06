@@ -122,6 +122,67 @@ Everyone reviews at least one pull request per sprint.
 | You committed on `main` by mistake | Do not push. Ask the team leader before doing anything else |
 | You are not sure what state you are in | Run `git status` and read what it says |
 
+## 10. Code comments
+
+Every file in `server/src` and `client/src` follows these rules. Reviewers check them in every pull request that changes code.
+
+### File headers
+
+Start every file with a comment that says what the file is for and which requirements it covers, using the numbers in `docs/requirements.md`. A page also names the screen it follows.
+
+```js
+// Accounts and sessions (FR-01 to FR-03, FR-31, NFR-04).
+```
+
+```jsx
+// Home feed (FR-21): original posts, followed users first, newest first.
+```
+
+Some kinds of file always say the same thing:
+
+| File | Its first comment says | Example |
+|---|---|---|
+| Route (`server/src/routes`) | The path, and whether it is behind the login check | `// /api/posts: behind the auth check.` |
+| Service (`server/src/services`) | The feature and its FR numbers | `// Following (FR-20).` |
+| Repository (`server/src/repositories`) | The one table or folder it is the only code for | `// The only code that reads or writes the posts table.` |
+| Page (`client/src/pages`) | The page, its FR numbers and the wireframe or Figma screen | `// Profiles (FR-04, FR-05, FR-11, FR-20), as in wireframe 05.` |
+
+### Functions and blocks
+
+Comment a function or block when its reason is not clear from the code. Say why it is there and give the FR or NFR it comes from. A function whose name already says what it does needs no comment.
+
+```js
+// The file is written first and removed again if the database step fails,
+// so a failed upload leaves no orphaned audio file (NFR-06).
+```
+
+### Security and privacy
+
+Explain every security or privacy decision where it is made, for example why the user id comes from the session, or why a field is never sent to the browser. The ethics section of the final report points to these comments.
+
+### Tests
+
+Name tests after the requirements they check, so the traceability table can list them:
+
+```js
+test('FR-11 and FR-18: only the author deletes; the marker keeps the tree', async () => {
+```
+
+### Style
+
+Write comments in plain English with `//` line comments. We do not use JSDoc blocks: the class diagram in `docs/uml/class.md` already lists every method.
+
+### What not to leave
+
+
+- comments that repeat the code, such as `// add one to the count`
+- old code that is commented out (Git keeps the history)
+- a `TODO` without a backlog number, for example `// TODO: read the length from the file (B-05)`
+
+### Keeping comments true
+
+When you change what code does, change its comment in the same commit. A comment that disagrees with the code is a review comment, like any other bug.
+
 ## Rules
 
 - Never commit directly to `main`.

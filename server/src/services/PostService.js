@@ -1,4 +1,5 @@
-// Posts, replies and the conversation tree (FR-06 to FR-18, FR-21, FR-23, FR-25).
+// Posts, replies, the conversation tree, likes and listens
+// (FR-06 to FR-18, FR-21, FR-23, FR-25 to FR-27).
 import { PostRepository } from '../repositories/PostRepository.js';
 import { AudioRepository } from '../repositories/AudioRepository.js';
 import { TopicRepository } from '../repositories/TopicRepository.js';
