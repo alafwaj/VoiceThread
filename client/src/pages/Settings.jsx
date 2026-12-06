@@ -1,5 +1,6 @@
 // Settings, as in Rayyan's Figma: Account, Playback, Notifications, About,
-// and Log out. Every row works; nothing here is decoration.
+// and Log out. Every row works. Changing the password is FR-31; playback and
+// notification choices are saved in this browser (settings.js).
 import { useState } from 'react';
 import { api } from '../api.js';
 import { go, linkTo } from '../router.js';
@@ -135,18 +136,20 @@ export function ChangePasswordPage() {
   return (
     <section className="settings">
       <Header title="Change password" back="/settings" />
-      <form className="set-card set-form stack" onSubmit={save} noValidate>
-        <label className="field"><span>Current password</span>
-          <input type="password" value={form.currentPassword} onChange={set('currentPassword')} autoComplete="current-password" required />
+      {/* As in the Figma "Change password" frame: the field names sit inside the boxes. */}
+      <form className="set-form plain-form stack" onSubmit={save} noValidate>
+        <label className="field"><span className="sr-only">Current password</span>
+          <input type="password" value={form.currentPassword} onChange={set('currentPassword')} placeholder="Current password" autoComplete="current-password" required />
         </label>
-        <label className="field"><span>New password (at least 8 characters)</span>
-          <input type="password" value={form.newPassword} onChange={set('newPassword')} autoComplete="new-password" required minLength={8} />
+        <label className="field"><span className="sr-only">New password</span>
+          <input type="password" value={form.newPassword} onChange={set('newPassword')} placeholder="New password" autoComplete="new-password" required minLength={8} aria-describedby="pw-hint" />
         </label>
-        <label className="field"><span>Repeat the new password</span>
-          <input type="password" value={form.repeat} onChange={set('repeat')} autoComplete="new-password" required />
+        <label className="field"><span className="sr-only">Confirm new password</span>
+          <input type="password" value={form.repeat} onChange={set('repeat')} placeholder="Confirm new password" autoComplete="new-password" required />
         </label>
+        <p id="pw-hint" className="small muted">At least 8 characters.</p>
         {error && <p className="error" role="alert">{error}</p>}
-        <button type="submit" className="btn btn-primary btn-block" disabled={busy}>Change password</button>
+        <button type="submit" className="btn btn-primary btn-big" disabled={busy}>Save changes</button>
       </form>
     </section>
   );

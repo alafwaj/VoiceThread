@@ -1,4 +1,4 @@
-// Search (backlog B-18): users, original post titles and topics.
+// Search (FR-29, backlog B-18): users, original post titles and topics.
 // It searches names and titles only, not the words spoken in recordings.
 import { UserRepository } from '../repositories/UserRepository.js';
 import { PostRepository } from '../repositories/PostRepository.js';

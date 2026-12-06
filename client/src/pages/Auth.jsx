@@ -1,18 +1,23 @@
-// Welcome, log in and sign up (FR-01, FR-02), as in wireframe 01-login.
+// Welcome, log in and sign up (FR-01, FR-02), as in Rayyan's Figma frames
+// "Welcome Page", "Log in page" and "Sign up". The fields show their name
+// inside the box; screen readers still get a label for each (NFR-03).
 import { useState } from 'react';
 import { api } from '../api.js';
 import { go, linkTo } from '../router.js';
 import Logo from '../components/Logo.jsx';
-import { BackIcon } from '../components/Icons.jsx';
+import { ArrowLeftIcon } from '../components/Icons.jsx';
 
 export function Welcome() {
   return (
     <main className="auth auth-welcome">
-      <Logo big />
-      <p className="tagline">Talk it out. Every reply answers one voice.</p>
-      <div className="stack">
-        <a className="btn btn-primary btn-block" href={linkTo('/login')}>Log in</a>
-        <a className="btn btn-outline btn-block" href={linkTo('/signup')}>Sign up</a>
+      <div className="welcome-top">
+        <Logo big />
+        <p className="tagline">Conversations that grow in your voice</p>
+      </div>
+      <div className="welcome-actions">
+        <a className="btn btn-primary btn-big" href={linkTo('/login')}>Log in</a>
+        <p className="or-line"><span>Or</span></p>
+        <a className="btn btn-outline btn-big" href={linkTo('/signup')}>Sign up</a>
       </div>
     </main>
   );
@@ -20,16 +25,16 @@ export function Welcome() {
 
 function AuthForm({ title, subtitle, children, onSubmit, error, busy, submitLabel, footer }) {
   return (
-    <main className="auth">
-      <a className="icon-btn" href={linkTo('/')} aria-label="Back to the welcome page"><BackIcon /></a>
+    <main className="auth auth-form">
+      <a className="icon-btn" href={linkTo('/')} aria-label="Back to the welcome page"><ArrowLeftIcon /></a>
       <h1>{title}</h1>
-      <p className="muted">{subtitle}</p>
+      <p className="auth-sub">{subtitle}</p>
       <form className="stack" onSubmit={onSubmit} noValidate>
         {children}
         {error && <p className="error" role="alert">{error}</p>}
-        <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Please wait…' : submitLabel}</button>
+        <button type="submit" className="btn btn-primary btn-big" disabled={busy}>{busy ? 'Please wait…' : submitLabel}</button>
       </form>
-      <p className="center muted">{footer}</p>
+      <p className="auth-footer">{footer}</p>
     </main>
   );
 }
@@ -55,13 +60,13 @@ export function Login({ onAuth }) {
   }
 
   return (
-    <AuthForm title="Log in" subtitle="Welcome back. Log in to continue the conversations." onSubmit={submit} error={error} busy={busy}
-      submitLabel="Log in" footer={<>No account? <a href={linkTo('/signup')}>Sign up</a></>}>
-      <label className="field"><span>Username or email</span>
-        <input value={form.usernameOrEmail} onChange={set('usernameOrEmail')} autoComplete="username" required autoFocus />
+    <AuthForm title="Log in" subtitle="Welcome back. Time to continue the conversations." onSubmit={submit} error={error} busy={busy}
+      submitLabel="Log in" footer={<>No account? <a href={linkTo('/signup')}>Sign up!</a></>}>
+      <label className="field"><span className="sr-only">Username or email</span>
+        <input value={form.usernameOrEmail} onChange={set('usernameOrEmail')} placeholder="Username / Email" autoComplete="username" required autoFocus />
       </label>
-      <label className="field"><span>Password</span>
-        <input type="password" value={form.password} onChange={set('password')} autoComplete="current-password" required />
+      <label className="field"><span className="sr-only">Password</span>
+        <input type="password" value={form.password} onChange={set('password')} placeholder="Password" autoComplete="current-password" required />
       </label>
     </AuthForm>
   );
@@ -90,18 +95,18 @@ export function Signup({ onAuth }) {
 
   return (
     <AuthForm title="Sign up" subtitle="Create your account to start talking." onSubmit={submit} error={error} busy={busy}
-      submitLabel="Create account" footer={<>Have an account? <a href={linkTo('/login')}>Log in</a></>}>
-      <label className="field"><span>Full name</span>
-        <input value={form.displayName} onChange={set('displayName')} autoComplete="name" maxLength={50} autoFocus />
+      submitLabel="Create account" footer={<>Have an account? <a href={linkTo('/login')}>Log in!</a></>}>
+      <label className="field"><span className="sr-only">Full name</span>
+        <input value={form.displayName} onChange={set('displayName')} placeholder="Full name" autoComplete="name" maxLength={50} autoFocus />
       </label>
-      <label className="field"><span>Email</span>
-        <input type="email" value={form.email} onChange={set('email')} autoComplete="email" required />
+      <label className="field"><span className="sr-only">Email</span>
+        <input type="email" value={form.email} onChange={set('email')} placeholder="Email" autoComplete="email" required />
       </label>
-      <label className="field"><span>Username</span>
-        <input value={form.username} onChange={set('username')} autoComplete="username" required maxLength={30} />
+      <label className="field"><span className="sr-only">Username</span>
+        <input value={form.username} onChange={set('username')} placeholder="Username" autoComplete="username" required maxLength={30} />
       </label>
-      <label className="field"><span>Password (at least 8 characters)</span>
-        <input type="password" value={form.password} onChange={set('password')} autoComplete="new-password" required minLength={8} />
+      <label className="field"><span className="sr-only">Password (at least 8 characters)</span>
+        <input type="password" value={form.password} onChange={set('password')} placeholder="Password (at least 8 characters)" autoComplete="new-password" required minLength={8} />
       </label>
     </AuthForm>
   );

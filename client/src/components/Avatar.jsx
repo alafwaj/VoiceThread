@@ -1,6 +1,7 @@
+// A user's round profile picture (FR-04, FR-05): their photo, or the grey
+// default picture from the Figma when they have none.
 import { photoUrl } from '../api.js';
 
-// The user's photo, or the grey default picture from the Figma when they have none.
 export default function Avatar({ user, size = 40 }) {
   const style = { width: size, height: size };
   if (user?.photo) return <img className="avatar" src={photoUrl(user.photo)} alt="" style={style} />;

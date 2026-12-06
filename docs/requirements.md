@@ -1,7 +1,7 @@
 # VoiceThread — Requirements
 
-> **Status:** sections 1 to 6 drafted. Not yet reviewed by the instructor.
-> **Owners:** Package 1 writes sections 1 to 3. Package 2 writes sections 4 to 6.
+> **Status:** updated in Sprint 3 to match the final app. Section 7 lists what changed and why.
+> **Owners:** Package 1 writes sections 1 to 3. Package 2 writes sections 4 to 7.
 
 ## 1. Product overview
 
@@ -165,14 +165,15 @@ These are the seven foundation features from the project brief, plus the parts o
 - Bookmarking posts and copying a share link to a post.
 - Saving everything (accounts, posts, audio, follows, bookmarks) so it survives a refresh or a server restart.
 - A web interface that works on desktop and on phone-sized screens, run locally on the demo laptop.
+- Likes and listen counts on every post, and an Activity page that shows new replies to your posts and new followers. These were added in Sprint 2 from the high-fidelity design (section 7).
 
 **Only if time allows (Sprint 3)**
 
-These are built only after everything above works and has been tested:
+These were planned only after everything above works and has been tested:
 
-- Search for users, post titles, and topics (not the words spoken in recordings).
-- A Discover page that lists recent original posts from people the user does not follow.
-- Reporting a post with a written reason, which the team can review by hand.
+- Search for users, post titles, and topics (not the words spoken in recordings). Built, see FR-29.
+- Reporting a post with a written reason, which a moderator reviews by hand. Built, see FR-30.
+- A Discover page that lists recent original posts from people the user does not follow. Dropped in Sprint 3 (section 7).
 
 **Out of scope**
 
@@ -182,9 +183,9 @@ The project brief lists advanced features that would take far more than one seme
 - Audio processing beyond what the browser already does: noise reduction, volume levelling, detecting duplicate audio, and streaming at scale through a CDN.
 - Smart discovery: recommendations, trending, "best paths" through big threads, related threads.
 - Moderation beyond a simple report: automatic or machine-learning moderation, automated flagging, reports marked at a timestamp, community moderators.
-- Extra engagement: audio reactions, bookmarking a moment inside a recording, sharing a clip of a recording, offline download, podcast export.
+- Extra engagement: audio reactions, bookmarking a moment inside a recording, sharing a clip of a recording, offline listening inside the app (downloading a recording is now FR-32), podcast export.
 - Advanced tree extras: highlighted "interesting paths" and waveform previews on each reply.
-- Anything outside the brief: mobile apps, live audio rooms, direct messages, notifications, and online hosting.
+- Anything outside the brief: mobile apps, live audio rooms, direct messages, notifications sent when VoiceThread is closed (email or push from a server), and online hosting.
 
 ## 5. Functional requirements
 
@@ -219,6 +220,13 @@ The project brief lists advanced features that would take far more than one seme
 | FR-23 | Sharing | A user can copy a link to any original post or reply, and opening the link shows its thread with that recording highlighted. | US-12 |
 | FR-24 | Storage | Accounts, original posts, replies, audio, follows, and bookmarks are still there after the page is refreshed or the server is restarted. | US-01, US-04, US-07, US-11, US-12 |
 | FR-25 | Conversation tree | From a selected post in the tree, the user can move to the post it answers and to any of its replies. | US-09 |
+| FR-26 | Likes | A logged-in user can like and unlike any original post or reply that has not been deleted, at most once each, and every post shows its number of likes and whether the user liked it, by more than color. | None (added from the high-fidelity design) |
+| FR-27 | Listens | Every post shows how many times it has been played, and the count goes up by one the first time someone starts playing it on a page. | None (added from the high-fidelity design) |
+| FR-28 | Activity | The Activity page lists replies other users made to the user's posts and users who started following them, newest first, and the bell shows when there is something new. If the user turns on notifications in Settings and the browser allows them, a browser notification also appears while VoiceThread is open. | None (added from the high-fidelity design) |
+| FR-29 | Search | A user can search with up to 50 characters and see matching users, original post titles, and topics, but not the words spoken in recordings. | None (extra, backlog B-18) |
+| FR-30 | Reports | A user can report any post that has not been deleted with a reason of 5 to 500 characters, and only a moderator can see open reports and mark them resolved. | None (extra, backlog B-20) |
+| FR-31 | Accounts | A logged-in user can change their password by giving the current one and a new one of at least 8 characters that is different, after which their other sessions are logged out. | US-01 |
+| FR-32 | Downloads | When publishing a post or reply, the author can turn on "Allow downloads", which is off by default. Other logged-in users can download the recording only when it is on, and the author can always download their own. | None (instructor feedback, Sprint 3) |
 
 ## 6. Non-functional requirements
 
@@ -232,3 +240,13 @@ The project brief lists advanced features that would take far more than one seme
 | NFR-06 | Reliability | No reply is ever saved without a valid parent post, and a failed upload leaves no half-saved post or orphaned audio file. |
 | NFR-07 | Compatibility | Every feature works in the current versions of Chrome and Edge on Windows. |
 | NFR-08 | Maintainability | A team member who has not seen the project can get it running on their own computer in under 15 minutes by following the README. |
+
+## 7. How the requirements changed
+
+| When | What changed | Why |
+|---|---|---|
+| Assignment 1 (12 October) | First version: scope, FR-01 to FR-24, NFR-01 to NFR-08, written from the user stories US-01 to US-12. FR-25 was added after the review of pull request #20. | Every foundation feature in the project brief needed a requirement that could be tested. |
+| Sprint 1 (17 October) | The open questions for the instructor were removed. | The team leader asked for them to be taken out of the document. |
+| Sprint 2 (November) | Reporting a post now goes to a moderator instead of "the team", and users have a member or moderator role. | The class diagram needed one clear rule for who can see and resolve reports. |
+| Sprint 2 (15 November) | Likes, listen counts, an Activity page, search and a Settings page were built (commit d007890). | Rayyan's high-fidelity design in Figma had them, and the website was built to match it. |
+| Sprint 3 (December) | FR-26 to FR-31 were added, notifications while the app is open moved into scope, and Discover (B-19) was dropped. After the instructor's feedback, FR-32 (downloads) was added, and a post deleted while someone is listening now stops playing (FR-18). | The requirements have to describe the app we built so the tests can be traced to them. Discover was dropped because Search and the topic pages already let people find new speakers, and the time went to testing instead. |

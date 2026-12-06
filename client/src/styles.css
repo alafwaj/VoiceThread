@@ -13,7 +13,7 @@
   --pill-line: #cfd2d8;
   --bg: #ffffff;
   --focus: 0 0 0 3px #1d4ed8;
-  font-family: Inter, 'Segoe UI', Roboto, system-ui, -apple-system, Arial, sans-serif;
+  font-family: Poppins, 'Segoe UI', Roboto, system-ui, -apple-system, Arial, sans-serif;
   color: var(--ink);
   background: var(--bg);
   line-height: 1.45;
@@ -324,3 +324,92 @@ a.set-row:hover, .set-select:hover { background: #fafafa; }
   .navbar { left: 50%; right: auto; width: 430px; transform: translateX(-50%); }
   .tabs { margin-left: -20px; margin-right: -20px; }
 }
+
+/* Banner at the top of the page (Figma "Post published" and "Deleted while listening") */
+.notice-slot:empty { display: none; }
+.notice-slot { margin: 4px 0 12px; }
+.notice { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; padding: 12px 14px; border-radius: 12px; font-weight: 600; font-size: 0.95rem; }
+.notice span { flex: 1; }
+.notice-success { background: var(--red-soft); color: var(--red-dark); border: 1.5px solid var(--red); }
+.notice-warning { background: #fff7e6; color: #7a4a00; border: 1.5px solid #f0b94a; font-weight: 500; }
+.notice-close { background: none; border: 0; padding: 2px; cursor: pointer; color: inherit; display: inline-flex; }
+.notice-close svg { width: 16px; height: 16px; }
+.action-on-ink { color: var(--ink); }
+
+
+/* Welcome, log in and sign up (Figma "Welcome Page", "Log in page", "Sign up") */
+.auth-welcome { background: #fafaf9; max-width: none; justify-content: space-between; padding: 22vh 32px 12vh; }
+.welcome-top { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.auth-welcome .logo-big svg { width: 150px; height: 150px; }
+.auth-welcome .logo-big .logo-text { font-size: 2.3rem; margin-top: 30px; }
+.auth-welcome .tagline { color: var(--muted); font-size: 0.85rem; margin-top: -6px; }
+.welcome-actions { width: 100%; max-width: 330px; display: flex; flex-direction: column; gap: 18px; }
+.btn-big { width: 100%; min-height: 54px; font-size: 1.3rem; font-weight: 400; }
+.or-line { display: flex; align-items: center; gap: 16px; color: var(--muted); }
+.or-line::before, .or-line::after { content: ''; flex: 1; border-top: 1.5px solid #cfd2d8; }
+.auth-form { gap: 0; padding-top: 28px; }
+.auth-form h1 { font-size: 2rem; font-weight: 700; margin-top: 44px; }
+.auth-form .auth-sub { color: var(--muted); font-size: 0.82rem; margin-bottom: 32px; }
+.auth-form .stack { gap: 16px; }
+.auth-form .field input { min-height: 54px; border-radius: 12px; padding: 0 18px; font-size: 0.95rem; }
+.auth-form .field input::placeholder { color: #8a8f98; }
+.auth-form .btn-big { margin-top: 12px; }
+.auth-footer { margin-top: auto; padding-top: 40px; text-align: center; color: var(--muted); font-size: 0.92rem; }
+.auth-footer a { color: var(--red); font-weight: 700; text-decoration: none; }
+
+/* Change password and Activity (Figma "Change password", "Notifications") */
+.plain-form { padding: 8px 2px; }
+.plain-form .field input { min-height: 52px; border-radius: 12px; padding: 0 16px; }
+.plain-form .btn-big { margin-top: 10px; font-size: 1.05rem; }
+.activity-group .set-label { margin: 14px 0 4px; }
+.activity-new { background: var(--red-soft); margin: 0 -16px; padding: 2px 16px 6px; }
+.activity-new .set-label { padding-top: 8px; }
+
+/* Report a post (Figma "Report a post") */
+.report-screen { position: fixed; inset: 0; background: #fff; z-index: 45; overflow-y: auto; }
+.report-form { max-width: 560px; margin: 0 auto; padding: 8px 18px 32px; display: flex; flex-direction: column; gap: 12px; }
+.report-choices { border: 0; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.report-choices legend { font-size: 0.95rem; margin-bottom: 14px; }
+.radio-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--pill-line); border-radius: 12px; cursor: pointer; }
+.radio-row input { accent-color: var(--red); width: 18px; height: 18px; margin: 0; }
+.radio-on { border-color: var(--red); }
+.report-form textarea { width: 100%; min-height: 84px; padding: 14px 16px; border: 1.5px solid var(--pill-line); border-radius: 12px; }
+.report-form .btn-big { font-size: 1.05rem; margin-top: 6px; }
+
+/* Record a post (Figma "Recording", "Review Recording", "Review Recording" at the limit) */
+.record { display: flex; flex-direction: column; gap: 10px; }
+.record-bar { border-bottom: 1px solid var(--line); margin: 0 -16px 8px; padding: 0 12px 6px; }
+.record-bar .page-title { font-size: 1.1rem; }
+.record .rec-indicator { align-self: center; background: none; color: var(--muted); font-weight: 400; font-size: 1.15rem; margin-top: 18px; }
+.record .rec-dot { width: 14px; height: 14px; box-shadow: 0 0 0 3px #f6c9c9; }
+.record .rec-time { align-self: center; font-size: 3.2rem; font-weight: 700; line-height: 1.1; }
+.wave-box { position: relative; height: 120px; border: 1.5px solid #cfd2d8; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; overflow: hidden; }
+.wave-box-bars { display: flex; align-items: center; gap: 3px; height: 100%; width: 100%; }
+.wave-box-bars span { flex: 1; max-width: 4px; min-width: 2px; background: var(--navy); border-radius: 2px; }
+.wave-box-bars span.dot { height: 3px !important; background: #c4c7ce; }
+.wave-cursor { position: absolute; top: 8px; bottom: 8px; width: 2px; background: var(--red); margin-left: 12px; }
+.wave-cursor::before { content: ''; position: absolute; top: -4px; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.rec-limits { display: grid; gap: 4px; }
+.record .rec-bar { position: relative; height: 5px; overflow: visible; }
+.record .rec-bar span { border-radius: 99px; }
+.record .rec-bar i { position: absolute; top: -5px; width: 2px; height: 15px; background: var(--ink); }
+.rec-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.8rem; }
+.rec-help { min-height: 1.2em; }
+.rec-controls { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 8px 0; position: relative; }
+.rec-controls-col { flex-direction: column; gap: 4px; }
+.rec-stop-wrap { display: grid; justify-items: center; gap: 6px; }
+.rec-stop { width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid var(--red); background: #fff; display: grid; place-items: center; cursor: pointer; }
+.rec-stop span { width: 24px; height: 24px; border-radius: 4px; background: var(--red); }
+.rec-cancel { position: absolute; right: 4px; top: 22px; }
+.preview-btn { width: 72px; height: 72px; }
+.preview-btn svg { width: 34px; height: 34px; }
+.review-title { text-align: center; font-weight: 400; font-size: 1.3rem; color: #555b66; margin-top: 10px; }
+.record .field input, .record .field textarea { border-radius: 12px; min-height: 48px; padding: 10px 16px; }
+.downloads-row { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+.downloads-row small { display: block; color: var(--muted); font-size: 0.72rem; }
+.review-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.review-actions .btn-big { font-size: 1.25rem; }
+.btn-outline-ink { background: #fff; color: var(--ink); border-color: #9aa0a8; }
+.limit-note { background: var(--red-soft); color: var(--ink); border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+.limit-note::before { content: '!'; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid var(--red); color: var(--red); border-radius: 50%; font-weight: 700; font-size: 0.75rem; }
+.review-extra { margin-top: 4px; }
