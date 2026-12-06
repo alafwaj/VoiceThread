@@ -13,7 +13,7 @@ const SELECT = `
          EXISTS (SELECT 1 FROM bookmarks b WHERE b.post_id = p.id AND b.user_id = :viewer) AS bookmarked,
          (SELECT COUNT(*) FROM likes l WHERE l.post_id = p.id) AS like_count,
          EXISTS (SELECT 1 FROM likes l WHERE l.post_id = p.id AND l.user_id = :viewer) AS liked,
-         p.listen_count
+         p.listen_count, p.allow_downloads
   FROM posts p JOIN users u ON u.id = p.author_id`;
 
 const PAGE_SIZE = 20; // NFR-05: a feed page has 20 posts
@@ -36,6 +36,7 @@ function shape(row) {
     likeCount: deleted ? 0 : row.like_count,
     liked: Boolean(row.liked),
     listenCount: deleted ? 0 : row.listen_count,
+    allowDownloads: deleted ? false : Boolean(row.allow_downloads),
     author: deleted
       ? null
       : { id: row.author_id, username: row.author_username, displayName: row.author_display_name, photo: row.author_photo },
@@ -57,11 +58,11 @@ export const PostRepository = {
   findById(id, viewerId = 0) {
     return shape(db.prepare(`${SELECT} WHERE p.id = :id`).get({ id, viewer: viewerId }));
   },
-  create({ authorId, parentPostId, rootPostId, title, description, audioFile, audioType, durationSeconds }) {
+  create({ authorId, parentPostId, rootPostId, title, description, audioFile, audioType, durationSeconds, allowDownloads }) {
     const r = db
-      .prepare(`INSERT INTO posts (author_id, parent_post_id, root_post_id, title, description, audio_file, audio_type, duration_seconds)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
-      .run(authorId, parentPostId ?? null, rootPostId ?? null, title ?? null, description ?? null, audioFile, audioType, durationSeconds);
+      .prepare(`INSERT INTO posts (author_id, parent_post_id, root_post_id, title, description, audio_file, audio_type, duration_seconds, allow_downloads)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(authorId, parentPostId ?? null, rootPostId ?? null, title ?? null, description ?? null, audioFile, audioType, durationSeconds, allowDownloads ? 1 : 0);
     const id = Number(r.lastInsertRowid);
     // An original post is its own root.
     if (!parentPostId) db.prepare('UPDATE posts SET root_post_id = ? WHERE id = ?').run(id, id);

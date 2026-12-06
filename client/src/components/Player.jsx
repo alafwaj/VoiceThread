@@ -4,11 +4,12 @@
 // the keyboard. The bar heights are decorative (made from the post id); they
 // are not the real shape of the sound.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { formatTime } from '../api.js';
+import { api, formatTime } from '../api.js';
 import { SPEEDS, getAutoplay, getSpeed, setSpeed as saveSpeed } from '../settings.js';
 
 const BARS = 44;
 const PLAY_EVENT = 'vt-play'; // only one recording plays at a time
+const CHECK_EVERY = 5000; // while playing, ask the server every 5 s whether the post still exists
 
 const savedSpeed = getSpeed;
 
@@ -32,7 +33,7 @@ function bars(seed) {
   });
 }
 
-export default function Player({ src, duration, label = 'recording', seed = 1, onFirstPlay }) {
+export default function Player({ src, duration, label = 'recording', seed = 1, onFirstPlay, postId, onGone }) {
   const audio = useRef(null);
   const button = useRef(null);
   const counted = useRef(false);
@@ -60,6 +61,30 @@ export default function Player({ src, duration, label = 'recording', seed = 1, o
   useEffect(() => {
     if (audio.current) audio.current.playbackRate = speed;
   }, [speed]);
+
+  // Deleted while listening: the author's delete wins. The server removes the
+  // file at once, so a listener would otherwise hear only what the browser had
+  // already loaded and then get an error. Instead the player checks the post
+  // while it plays, and as soon as it is deleted it stops and tells the page.
+  async function checkGone() {
+    if (!postId) return false;
+    try {
+      const { post } = await api('GET', `/posts/${postId}`);
+      if (!post.isDeleted) return false;
+    } catch (err) {
+      if (err.status !== 404) return false; // a network problem is not a delete
+    }
+    audio.current?.pause();
+    onGone?.();
+    return true;
+  }
+
+  useEffect(() => {
+    if (!playing || !postId) return undefined;
+    const timer = setInterval(checkGone, CHECK_EVERY);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, postId]);
 
   async function toggle() {
     const a = audio.current;
@@ -108,7 +133,9 @@ export default function Player({ src, duration, label = 'recording', seed = 1, o
           if (getAutoplay()) playNext(button.current);
         }}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onError={() => setError('This recording could not be loaded.')}
+        onError={async () => {
+          if (!(await checkGone())) setError('This recording could not be loaded.');
+        }}
       />
       <button type="button" className="play-btn" ref={button} onClick={toggle} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}>
         {playing ? (

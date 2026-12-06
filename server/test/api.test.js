@@ -217,6 +217,25 @@ test('FR-30: reports, and only moderators can list them', async () => {
   assert.equal((await omar('GET', '/reports')).status, 403);
 });
 
+test('FR-32: downloads are off by default and only the author can turn them on', async () => {
+  assert.equal((await amin('GET', `/posts/${rootId}`)).body.post.allowDownloads, false, 'off by default');
+  assert.equal((await omar('GET', `/posts/${rootId}/download`)).status, 403, 'others cannot download');
+  const own = await amin('GET', `/posts/${rootId}/download`);
+  assert.equal(own.status, 200, 'the author can always download');
+  assert.equal(own.body.byteLength, 2000);
+
+  const form = recording({ title: 'Free to download' });
+  form.append('allowDownloads', 'true');
+  const open = (await amin('POST', '/posts', form)).body.post;
+  assert.equal(open.allowDownloads, true);
+  const res = await fetch(`${base}/posts/${open.id}/download`);
+  assert.equal(res.status, 401, 'downloads need a login');
+  const other = await omar('GET', `/posts/${open.id}/download`);
+  assert.equal(other.status, 200, 'others can download when it is on');
+  assert.equal((await amin('DELETE', `/posts/${open.id}`)).status, 200);
+  assert.equal((await omar('GET', `/posts/${open.id}/download`)).status, 404, 'a deleted post cannot be downloaded');
+});
+
 test('FR-11 and FR-18: only the author deletes; the marker keeps the tree', async () => {
   assert.equal((await omar('DELETE', `/posts/${rootId}`)).status, 403);
   assert.equal((await amin('DELETE', `/posts/${rootId}`)).status, 200);
@@ -230,4 +249,11 @@ test('FR-11 and FR-18: only the author deletes; the marker keeps the tree', asyn
   assert.equal((await omar('GET', '/bookmarks')).body.posts.length, 0, 'bookmarks removed');
   assert.equal(t.post.likeCount, 0, 'likes removed');
   assert.ok(!(await omar('GET', '/posts/feed')).body.posts.some((p) => p.id === rootId));
+});
+
+test('Deleted while listening: the player can see that a post was deleted', async () => {
+  const res = await omar('GET', `/posts/${rootId}`);
+  assert.equal(res.status, 200);
+  assert.equal(res.body.post.isDeleted, true, 'the player stops when this turns true');
+  assert.equal((await omar('GET', '/posts/999999')).status, 404);
 });

@@ -104,6 +104,8 @@ CREATE TABLE IF NOT EXISTS likes (
 // so nobody has to delete their data.
 const postColumns = db.prepare('PRAGMA table_info(posts)').all().map((c) => c.name);
 if (!postColumns.includes('listen_count')) db.exec('ALTER TABLE posts ADD COLUMN listen_count INTEGER NOT NULL DEFAULT 0');
+// FR-32: the author chooses whether others may download the recording. Off by default.
+if (!postColumns.includes('allow_downloads')) db.exec('ALTER TABLE posts ADD COLUMN allow_downloads INTEGER NOT NULL DEFAULT 0');
 
 // The fixed topic list (FR-19). Users pick from it and cannot add new ones.
 const TOPICS = ['Technology', 'Philosophy', 'Storytelling', 'Science', 'Music', 'Sports', 'Education', 'Culture', 'Everyday life'];
