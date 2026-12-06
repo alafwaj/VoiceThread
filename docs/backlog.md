@@ -48,7 +48,7 @@ Items are ordered by what the rest of the app needs first. Storage and accounts 
 | Audio processing beyond what the browser does (noise reduction, volume levelling, duplicate detection, CDN streaming) | The browser's own recording quality is good enough for a local demo, and we have no servers to stream from. |
 | Smart discovery (recommendations, trending, "best paths", related threads) | Needs much more data and users than a class project will have; topics, the feed and search cover finding posts. |
 | Moderation beyond a simple report (automatic or machine-learning moderation, automated flagging, timestamped reports, community moderators) | A written report reviewed by the team is enough for a small group of students. |
-| Extra engagement (audio reactions, bookmarking a moment, sharing clips, offline download, podcast export) | Nice to have, but each one is a project of its own and none is needed for the core experience. |
+| Extra engagement (audio reactions, bookmarking a moment, sharing clips, offline listening inside the app (downloading a recording is now FR-32), podcast export) | Nice to have, but each one is a project of its own and none is needed for the core experience. |
 | Advanced tree extras (highlighted "interesting paths", waveform previews on each reply) | The basic tree with collapse and expand already lets people follow a branch. |
 | Anything outside the brief (mobile apps, live audio rooms, direct messages, notifications sent when the app is closed, online hosting) | VoiceThread is a web app run locally for the demo, so these are outside the project. |
  
