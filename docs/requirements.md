@@ -183,7 +183,7 @@ The project brief lists advanced features that would take far more than one seme
 - Audio processing beyond what the browser already does: noise reduction, volume levelling, detecting duplicate audio, and streaming at scale through a CDN.
 - Smart discovery: recommendations, trending, "best paths" through big threads, related threads.
 - Moderation beyond a simple report: automatic or machine-learning moderation, automated flagging, reports marked at a timestamp, community moderators.
-- Extra engagement: audio reactions, bookmarking a moment inside a recording, sharing a clip of a recording, offline download, podcast export.
+- Extra engagement: audio reactions, bookmarking a moment inside a recording, sharing a clip of a recording, offline listening inside the app (downloading a recording is now FR-32), podcast export.
 - Advanced tree extras: highlighted "interesting paths" and waveform previews on each reply.
 - Anything outside the brief: mobile apps, live audio rooms, direct messages, notifications sent when VoiceThread is closed (email or push from a server), and online hosting.
 
