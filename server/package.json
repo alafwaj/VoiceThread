@@ -6,6 +6,7 @@
     "dev": "node --experimental-sqlite --disable-warning=ExperimentalWarning --watch src/index.js",
     "start": "node --experimental-sqlite --disable-warning=ExperimentalWarning src/index.js",
     "make-moderator": "node --experimental-sqlite --disable-warning=ExperimentalWarning scripts/make-moderator.js",
+    "perf": "node --experimental-sqlite --disable-warning=ExperimentalWarning scripts/measure-performance.js",
     "test": "node --experimental-sqlite --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "dependencies": {
