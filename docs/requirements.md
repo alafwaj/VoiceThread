@@ -226,6 +226,7 @@ The project brief lists advanced features that would take far more than one seme
 | FR-29 | Search | A user can search with up to 50 characters and see matching users, original post titles, and topics, but not the words spoken in recordings. | None (extra, backlog B-18) |
 | FR-30 | Reports | A user can report any post that has not been deleted with a reason of 5 to 500 characters, and only a moderator can see open reports and mark them resolved. | None (extra, backlog B-20) |
 | FR-31 | Accounts | A logged-in user can change their password by giving the current one and a new one of at least 8 characters that is different, after which their other sessions are logged out. | US-01 |
+| FR-32 | Downloads | When publishing a post or reply, the author can turn on "Allow downloads", which is off by default. Other logged-in users can download the recording only when it is on, and the author can always download their own. | None (instructor feedback, Sprint 3) |
 
 ## 6. Non-functional requirements
 
@@ -248,4 +249,4 @@ The project brief lists advanced features that would take far more than one seme
 | Sprint 1 (17 October) | The open questions for the instructor were removed. | The team leader asked for them to be taken out of the document. |
 | Sprint 2 (November) | Reporting a post now goes to a moderator instead of "the team", and users have a member or moderator role. | The class diagram needed one clear rule for who can see and resolve reports. |
 | Sprint 2 (15 November) | Likes, listen counts, an Activity page, search and a Settings page were built (commit d007890). | Rayyan's high-fidelity design in Figma had them, and the website was built to match it. |
-| Sprint 3 (December) | FR-26 to FR-31 were added, notifications while the app is open moved into scope, and Discover (B-19) was dropped. | The requirements have to describe the app we built so the tests can be traced to them. Discover was dropped because Search and the topic pages already let people find new speakers, and the time went to testing instead. |
+| Sprint 3 (December) | FR-26 to FR-31 were added, notifications while the app is open moved into scope, and Discover (B-19) was dropped. After the instructor's feedback, FR-32 (downloads) was added, and a post deleted while someone is listening now stops playing (FR-18). | The requirements have to describe the app we built so the tests can be traced to them. Discover was dropped because Search and the topic pages already let people find new speakers, and the time went to testing instead. |
