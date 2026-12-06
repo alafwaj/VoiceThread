@@ -7,7 +7,7 @@ These diagrams describe the planned design. Nothing in them is built yet. They a
 | Diagram | File | What it shows | Covers |
 |---|---|---|---|
 | Use case | [use-case.md](use-case.md) | Who uses the app and what they can do | US-01 to US-12 |
-| Class | [class.md](class.md) | The stored data with its methods (including Report and Session), the conversation tree (TreeNode), and every service and repository on the API server | Design sections 3 and 4, FR-01 to FR-25 |
+| Class | [class.md](class.md) | The stored data with its methods (including Report, Session and Like), the conversation tree (TreeNode), and every service and repository on the API server, updated to the final code in Sprint 3 | Design sections 3 and 4, FR-01 to FR-31 |
 | Component | [component.md](component.md) | The pages, the route groups they call, the login check, the services and repositories, and where data and audio are stored | FR-01 to FR-25, NFR-04 |
 | Sequence: publish an original post | [sequence-create-post.md](sequence-create-post.md) | Recording, the checks, and saving the audio and the post | US-03, US-04, FR-06 to FR-10 |
 | Sequence: reply with voice | [sequence-reply.md](sequence-reply.md) | How a reply is checked and linked to the post it answers | US-07, FR-09, FR-10, FR-14 |
