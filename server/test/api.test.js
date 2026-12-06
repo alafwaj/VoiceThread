@@ -251,7 +251,7 @@ test('FR-11 and FR-18: only the author deletes; the marker keeps the tree', asyn
   assert.ok(!(await omar('GET', '/posts/feed')).body.posts.some((p) => p.id === rootId));
 });
 
-test('Deleted while listening: the player can see that a post was deleted', async () => {
+test('FR-18: deleted while listening, the player can see that a post was deleted', async () => {
   const res = await omar('GET', `/posts/${rootId}`);
   assert.equal(res.status, 200);
   assert.equal(res.body.post.isDeleted, true, 'the player stops when this turns true');

@@ -23,8 +23,8 @@ It was first drawn in Sprint 2 as the planned design, before any code existed. I
 | Activity | GET /notifications | FR-28 | Replies to the user's posts and new followers, newest first. |
 | Settings | POST /auth/password | FR-31 | Playback speed, autoplay and browser notifications are kept in the browser (`localStorage`) and need no route. |
 | Reports (moderators) | GET /reports, POST /reports/:id/resolve | FR-30 | Shown in the menu only for moderators. The server checks the role again. |
-| Post card (shared) | POST and DELETE /posts/:id/like, POST /posts/:id/listens, DELETE /posts/:id, POST /bookmarks, DELETE /bookmarks/:postId, POST /reports | FR-11, FR-22, FR-26, FR-27, FR-30 | One post with its buttons, used by every page that lists posts. Delete is shown only to the author. |
-| Player (shared) | GET /posts/:id/audio | FR-12, FR-13 | Inside every post card. Range requests let the progress bar seek. |
+| Post card (shared) | POST and DELETE /posts/:id/like, POST /posts/:id/listens, DELETE /posts/:id, GET /posts/:id/download, POST /bookmarks, DELETE /bookmarks/:postId, POST /reports | FR-11, FR-22, FR-26, FR-27, FR-30, FR-32 | One post with its buttons, used by every page that lists posts. Delete is shown only to the author. |
+| Player (shared) | GET /posts/:id/audio, GET /posts/:id | FR-12, FR-13, FR-18 | Inside every post card. Range requests let the progress bar seek. While playing, it asks for the post every 5 seconds and stops if the post was deleted. |
 | Profile photos | GET /photos/:file | FR-04, FR-05 | Plain image files, served without a service. |
 
 ## Routes, services and repositories
@@ -64,6 +64,8 @@ AudioRepository reads and writes the audio folder and PhotoStore the photos fold
 | Added the Post card as a shared part | Likes, bookmarks, reports and deleting are the same on every list, so they live in one shared component. |
 | /topics changed from "no login check" to "login optional" | The topic list is still public, but a logged-in user should see which posts they liked and bookmarked. |
 | /auth now has one route that needs a login | Changing the password (FR-31) was added in Settings. |
+| Added GET /posts/:id/download and the allow_downloads column on posts | The instructor asked for a way to let others download a recording (FR-32). Off by default; PostService checks it. |
+| Added GET /posts/:id, called by the Player while it plays | The instructor asked what happens when a post is deleted while someone is listening. The delete wins, and the player stops within 5 seconds (FR-18). |
 | The planned "Nothing in it is built yet" note was removed | The diagram now describes the working code. |
 
 ## Mermaid source
@@ -89,7 +91,7 @@ flowchart LR
         Activity["Activity page"]
         Settings["Settings page"]
         ReportsPage["Reports page<br/>(moderators)"]
-        PostCard["Post card<br/>(like, bookmark, report, delete)"]
+        PostCard["Post card<br/>(like, bookmark, download,<br/>report, delete)"]
         Player["Player"]
     end
 
@@ -162,7 +164,7 @@ flowchart LR
     PostCard --> BookmarksR
     PostCard --> ReportsR
     PostCard -.->|uses| Player
-    Player -->|audio| PostsR
+    Player -->|audio, checks the post| PostsR
     Client -.->|profile photos| PhotosR
 
     AuthR -->|no login check| AuthS
