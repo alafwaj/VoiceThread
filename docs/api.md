@@ -59,7 +59,7 @@ Built by `shape()` in `PostRepository.js`. Replies have the same shape, with `pa
   "id": 7, "parentPostId": null, "rootPostId": null,
   "title": "Best study spots on campus", "description": "...", "durationSeconds": 74,
   "createdAt": "2026-11-15 18:25:00", "isDeleted": false,
-  "replyCount": 3, "likeCount": 5, "liked": true, "listenCount": 12, "bookmarked": false,
+  "replyCount": 3, "likeCount": 5, "liked": true, "listenCount": 12, "bookmarked": false, "allowDownloads": false,
   "author": { "id": 1, "username": "amin", "displayName": "Amin", "photo": null },
   "topics": [{ "id": 2, "name": "Campus life" }]
 }
@@ -94,10 +94,12 @@ Every route needs a login.
 | Method and path | Body or query | Returns | Who | FR |
 |---|---|---|---|---|
 | `GET /api/posts/feed?page=1` | `page` (optional, starts at 1) | `{ posts }`, 20 original posts per page: posts from people the user follows first, then everyone else, newest first | Logged in | FR-21, NFR-05 |
-| `POST /api/posts` | Form data: `audio` (file), `durationSeconds`, `title`, `description` (optional), `topicIds` (1 to 3) | `201`, `{ post }` | Logged in | FR-06 to FR-10, FR-19 |
-| `POST /api/posts/:id/replies` | Form data: `audio` (file), `durationSeconds` | `201`, `{ post }`, the new reply | Logged in | FR-14, FR-10 |
+| `POST /api/posts` | Form data: `audio` (file), `durationSeconds`, `title`, `description` (optional), `topicIds` (1 to 3), `allowDownloads` (optional, `"true"` to turn on) | `201`, `{ post }` | Logged in | FR-06 to FR-10, FR-19, FR-32 |
+| `POST /api/posts/:id/replies` | Form data: `audio` (file), `durationSeconds`, `allowDownloads` (optional) | `201`, `{ post }`, the new reply | Logged in | FR-14, FR-10, FR-32 |
+| `GET /api/posts/:id` | none | `{ post }`, also when it is deleted (`isDeleted: true`). The player asks for it every 5 seconds while playing, so it can stop when the author deletes the post. `404` if the id never existed. | Logged in | FR-18 |
 | `GET /api/posts/:id/thread` | none | `{ rootId, tree }`. Any post id opens its whole conversation. `tree` is `{ post, children: [...] }` all the way down. | Logged in | FR-15, FR-16, FR-23, FR-25 |
 | `GET /api/posts/:id/audio` | none | The audio file. Supports `Range` requests, so the player can seek. `404` if the post was deleted. | Logged in | FR-12, FR-13 |
+| `GET /api/posts/:id/download` | none | The audio file as a download (`voicethread-<id>.webm`, `.ogg` or `.m4a`). `403` unless the author allowed downloads; the author can always download their own. `404` if the post was deleted. | Logged in | FR-32 |
 | `POST /api/posts/:id/like` | none | `{ post }` with the new count. Liking twice counts once. | Logged in | FR-26 |
 | `DELETE /api/posts/:id/like` | none | `{ post }` with the new count | Logged in | FR-26 |
 | `POST /api/posts/:id/listens` | none | `{ ok: true }`. Adds one listen. The player calls it when playback starts. | Logged in | FR-27 |
@@ -110,6 +112,8 @@ Recording rules, checked by `checkRecording()` in `PostService` for posts and re
 - `durationSeconds` must be 30 to 300 seconds. The server lets one extra second through (up to 301), because the browser's timer can stop a moment after 300, and saves anything over 300 as 300. The browser measures the length while recording. The server checks the number but does not read the length from the file itself yet (backlog B-05).
 
 Extra rules for an original post: a title of 1 to 100 characters, a description of at most 500, and 1 to 3 topics from the topic list. A reply has no title or topics, and the post it answers must exist (`404`) and not be deleted (`400`).
+
+Downloads (FR-32) are off unless the author turns on "Allow downloads" when publishing. When a post is deleted while someone is listening, the author's delete wins: the file is removed at once, and the listener's player stops within 5 seconds and says the post was deleted.
 
 Saving is all or nothing (NFR-06). The audio file is written first and the database rows in one transaction. If the database step fails, the file is deleted again, so no orphaned audio is left.
 
