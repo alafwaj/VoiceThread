@@ -16,8 +16,8 @@ All screens were drawn in Figma at 412 by 917 pixels, the size of a phone, and e
 | Folder | What is in it |
 |---|---|
 | [designs/](designs/) | The 29 final screens in the app's colours: a red accent, navy play buttons and waveforms, grey dividers and the Poppins font. |
-| [grey/](grey/) | The 30 matching wireframes in grey, numbered in the same order. |
-| [archive-sprint-2/](archive-sprint-2/) | The Sprint 2 versions: 9 main screens and the first 25 grey screens. |
+| [grey/](grey/) | The 28 matching wireframes in grey. Each one has the same number as its design, so `grey/04-home-feed.png` matches `designs/04-home-feed.png`. There is no grey 16, because Random thread was only drawn in high fidelity. |
+| [archive-sprint-2/](archive-sprint-2/) | The Sprint 2 versions: 9 main screens and the first 25 grey screens, plus the grey Discover screen (`grey/26-discover.png`), which was dropped in Sprint 3. |
 | [archive-sprint-1/](archive-sprint-1/) | The Sprint 1 low-fidelity wireframes. |
 | `user-flow.png` | How the screens connect, drawn in Sprint 2. |
 
@@ -30,11 +30,11 @@ The screens are numbered in the order a user moves through the app.
 | 1-3 | Welcome, Log in, Sign up | `01-welcome.png`, `02-log-in.png`, `03-sign-up.png` | FR-01, FR-02 |
 | 4 | Home feed | `04-home-feed.png` | FR-21, FR-22, FR-23, FR-26, FR-27 |
 | 5 | Thread view | `05-thread-view.png` | FR-12, FR-13, FR-15 to FR-18, FR-25 |
-| 6 | More actions menu | `06-more-actions-menu.png` | FR-11, FR-22, FR-30, FR-32 |
-| 7-9 | Record a post, Review recording, 5-minute limit reached | `07-record-a-post.png`, `08-review-recording.png`, `09-review-recording-limit-reached.png` | FR-06, FR-07, FR-08, FR-09 |
+| 6 | More actions menu | `06-more-actions-menu.png` | FR-11, FR-22, FR-30 |
+| 7-9 | Record a post, Review recording, 5-minute limit reached | `07-record-a-post.png`, `08-review-recording.png`, `09-review-recording-limit-reached.png` | FR-06, FR-07, FR-08, FR-09, FR-10 |
 | 10-11 | Confirm publish, Post published | `10-confirm-publish.png`, `11-post-published.png` | FR-09, FR-32 |
 | 12 | Record a reply | `12-record-a-reply.png` | FR-14 |
-| 13 | Deleted while listening | `13-deleted-while-listening.png` | FR-11 |
+| 13 | Deleted while listening | `13-deleted-while-listening.png` | FR-11, FR-18 |
 | 14 | Report a post | `14-report-a-post.png` | FR-30 |
 | 15-17 | Topics, Random thread, Search | `15-topics.png`, `16-random-thread.png`, `17-search.png` | FR-19, FR-29 |
 | 18 | Activity | `18-activity.png` | FR-28 |
