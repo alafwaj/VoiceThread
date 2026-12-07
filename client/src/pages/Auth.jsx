@@ -51,8 +51,11 @@ export function Login({ onAuth }) {
     setError('');
     try {
       const { user } = await api('POST', '/auth/login', form);
+      // FR-03: go back to the page that sent the visitor here, if there was one.
+      const back = sessionStorage.getItem('vt_after_login');
+      sessionStorage.removeItem('vt_after_login');
       onAuth(user);
-      go('/feed');
+      go(back && back !== '#/login' ? back.slice(1) : '/feed');
     } catch (err) {
       setError(err.message);
       setBusy(false);
