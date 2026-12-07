@@ -88,6 +88,10 @@ export default function Record({ replyToId }) {
   }
 
   async function start() {
+    // A second tap while the microphone is still starting would make a second
+    // recorder whose timer keeps running after Stop, so ignore it.
+    if (rec.current.starting || rec.current.recorder?.state === 'recording') return;
+    rec.current.starting = true;
     // Re-Record: stop the preview first, so it does not play over the new recording.
     preview.current?.pause();
     setPreviewing(false);
@@ -95,11 +99,15 @@ export default function Record({ replyToId }) {
     setMicError('');
     setError('');
     const type = pickType();
-    if (type === null || !navigator.mediaDevices?.getUserMedia) return setMicError(micMessage());
+    if (type === null || !navigator.mediaDevices?.getUserMedia) {
+      rec.current.starting = false;
+      return setMicError(micMessage());
+    }
     let stream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (err) {
+      rec.current.starting = false;
       return setMicError(micMessage(err));
     }
     const recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
@@ -114,7 +122,7 @@ export default function Record({ replyToId }) {
       setUrl(URL.createObjectURL(b));
       setState('done');
     };
-    rec.current = { recorder, stream, startedAt: Date.now() };
+    rec.current = { recorder, stream, startedAt: Date.now(), starting: false };
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       const audioCtx = new Ctx();
