@@ -151,7 +151,8 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <a className="skip" href="#main">Skip to content</a>
+      {/* The router uses the address after #, so the link moves focus itself instead of changing it. */}
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       {route.name !== 'profile' && route.name !== 'settings' && route.name !== 'record' && (
       <header className="topbar">
         <button type="button" className="icon-btn" onClick={() => setMenuOpen(true)} aria-label="Open the menu" aria-expanded={menuOpen}><MenuIcon /></button>
@@ -162,7 +163,7 @@ export default function App() {
       </header>
       )}
       {menuOpen && <Menu me={me} onClose={() => setMenuOpen(false)} />}
-      <main id="main" className="content">
+      <main id="main" className="content" tabIndex={-1}>
         <NoticeSlot />
         <Page route={route} me={me} setMe={setMe} logout={logout} onSeen={onSeen} />
       </main>
