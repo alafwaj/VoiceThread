@@ -14,12 +14,13 @@ Before each tester comes, make sure that:
 - one post has "Allow downloads" turned on
 - the tester is logged out and the browser is on the Welcome page
 - someone has a phone ready to time test 4
+- before the first tester only: copy the `server/data` and `server/uploads` folders somewhere safe (for example to the Desktop). The app has no way to delete an account, so this is how we remove the testers' accounts and recordings afterwards
 
 ## Before starting
 
 Read this to the tester:
 
-"Thanks for helping us test VoiceThread. It's a voice-based social app we made for our course. We're testing the app, not you, so you can't get anything wrong. Try to say what you're thinking as you go. We'll take notes, but we won't record you and your name won't be in our report. You'll record a short voice post, and we'll delete your account afterwards. You can stop whenever you want. Is that okay?"
+"Thanks for helping us test VoiceThread. It's a voice-based social app we made for our course. We're testing the app, not you, so you can't get anything wrong. Try to say what you're thinking as you go. We'll take notes, but we won't record you and your name won't be in our report. You'll record a short voice post, and we'll delete your account and recordings afterwards. You can stop whenever you want. Is that okay?"
 
 Note down that they agreed and the date. In the results, call them Tester A, B and C instead of using their names.
 
@@ -45,11 +46,11 @@ Every tester does these. They take about 25 minutes.
 | 4 | Timed: "Record a voice post of at least 30 seconds about anything, give it a title and a topic, and post it." Start timing once you finish reading. | They post it in under 3 minutes without help, and listen back before posting. | US-03, US-04, NFR-01 |
 | 5 | "Now try posting a recording that's only about 10 seconds long." | They can't post it, and the screen says it has to be at least 30 seconds. | FR-07, FR-10 |
 | 6 | "Open the conversation with the most replies. Who answered who?" | They open the thread and can tell which reply answers which post. | US-08, FR-15, FR-16 |
-| 7 | "Reply with your voice to one of the replies, not the first post." | Their reply shows up right under the reply they picked, and its reply count goes up. | US-07, FR-14 |
+| 7 | "Reply with your voice to one of the replies, not the first post. Your reply has to be at least 30 seconds long." | Their reply shows up right under the reply they picked, and its reply count goes up. | US-07, FR-14 |
 | 8 | "Hide the replies under one part of the conversation, then show them again." | The replies hide, it says how many are hidden, and they come back. | US-09, FR-17 |
-| 9 | "Follow the person whose post you listened to first, then go back to the home feed." | The button changes to Unfollow, and that person's posts are now at the top of the feed. | US-11, FR-20, FR-21 |
+| 9 | "Follow the person whose post you listened to first, then go back to the home feed." | The button changes to Following, and that person's posts are now at the top of the feed. | US-11, FR-20, FR-21 |
 | 10 | "Save a post so you can come back to it later. Where can you find it?" | They bookmark it and find it on the Bookmarks page. | US-12, FR-22 |
-| 11 | "Delete the post you made earlier." | It asks them to confirm and the post is deleted. They can't delete anyone else's posts. | US-05, FR-11 |
+| 11 | "Delete the post you made earlier." | It asks them to confirm and the post is deleted. Delete only shows on their own posts, not on anyone else's. | US-05, FR-11 |
 
 ## Extra tests
 
@@ -105,6 +106,6 @@ Couldn't find: ____
 
 ## Afterwards
 
-- Delete the testers' accounts and recordings like we promised.
+- After the last tester, stop the server and put back the `server/data` and `server/uploads` folders we copied before the first tester. This removes the testers' accounts and recordings, like we promised them.
 - Every Fail or Help needed goes to Rayyan as something to fix (B-22), with the test number.
 - NFR-01 only passes if all 3 testers finish test 4 in under 3 minutes without help.
