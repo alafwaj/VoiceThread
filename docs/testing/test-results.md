@@ -9,7 +9,7 @@ We tested the final code from the main branch (after pull request #152) on 7 Dec
 
 Two kinds of tests were run:
 
-**Automated API tests.** The 17 tests in server/test/api.test.js check every server rule directly. All 17 pass (npm test). They are listed at the end of this page.
+**Automated API tests.** On 7 December there were 17 tests in server/test/api.test.js, and all 17 passed (npm test). They are listed at the end of this page. Pull request #161 adds 6 more, for 23 in total. The full list is in [traceability.md](traceability.md).
 
 **Browser tests T01 to T68.** Each test was run in a real browser on the website, the way a user would use it. The browser filled in the forms, tapped the buttons and recorded with a test microphone, and we wrote down what the page actually showed. Every error message below is copied from the screen. The **Requirement** column gives the FR or NFR each test checks, for the traceability table. T66 to T68 were added on 8 December, after the fixes in #159 were merged, to cover FR-06 and FR-25.
 
@@ -213,7 +213,7 @@ Everything is saved on the server, so it stays after a refresh, closing the brow
 
 ## 5.11 Failed tests and fixes
 
-Three tests failed the first time. For each one we found the cause in the code, fixed it, and ran the same test again.
+Three tests failed the first time. For each one we found the cause in the code, fixed it, and ran the same test again. The fixes were merged in pull request #159.
 
 | **ID** | **What went wrong**                                                                                                      | **Cause and fix**                                                                                                                                                            | **Retest**                                                                   |
 |--------|--------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
@@ -232,7 +232,7 @@ Three tests failed the first time. For each one we found the cause in the code, 
 
 ## 5.12 Automated API tests
 
-These tests run with npm test and call the server the same way the website does. Each one is named after the requirements it checks. Result on 7 December: 17 of 17 pass.
+These tests run with npm test and call the server the same way the website does. Each one is named after the requirements it checks. Result on 7 December: 17 of 17 pass. These are the 17 tests that existed on 7 December. Pull request #161 adds tests 18 to 23, and [traceability.md](traceability.md) lists all 23.
 
 | **#** | **Test**                                                                   | **Result** |
 |--------|----------------------------------------------------------------------------|------------|
