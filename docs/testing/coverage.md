@@ -9,7 +9,7 @@ Test coverage shows how much of the server code runs while the automated tests r
 - **Date:** 8 December 2026, on the code of `main` after pull request #159.
 - **Node version:** v22.23.5.
 
-Coverage is measured for the server only. The interface in `client/` is checked by the browser tests (T01 to T65 in [test-results.md](test-results.md)), which do not produce a coverage number.
+Coverage is measured for the server only. The interface in `client/` is checked by the browser tests (T01 to T68 in [test-results.md](test-results.md)), which do not produce a coverage number.
 
 ## Results
 

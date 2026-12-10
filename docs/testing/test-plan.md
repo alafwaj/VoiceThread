@@ -16,10 +16,10 @@ We do not test the operating system, the browser itself, or how the app behaves 
 |-------|----------------|-----|-----------------------|
 | 1. Automated API tests | The server rules, by calling the API the same way the browser does | 23 tests in `server/test/api.test.js`, run with `npm test` (Node's built-in test runner) | [traceability.md](traceability.md) |
 | 2. Coverage | Which server code the automated tests run | `node --test --experimental-test-coverage` | [coverage.md](coverage.md) |
-| 3. Browser tests | What a person sees and does on each screen | 68 manual tests, T01 to T68, in Chrome at phone width (430 px) | [test-results.md](test-results.md) |
+| 3. Browser tests | What a person sees and does on each screen | 68 tests, T01 to T68, run in a real Chrome browser driven by a script, at phone width (430 px) | [test-results.md](test-results.md) |
 | 4. Performance check | NFR-05: the feed under 2 s and a thread of 100 replies under 3 s | `npm run perf` (script `server/scripts/measure-performance.js`) | Section 4.5 of the report |
 | 5. Inspection | NFR-04 (passwords hashed) and the cleanup code behind NFR-06 | Reading the code and the automated tests that cover it | [traceability.md](traceability.md) |
-| 6. User testing | NFR-01: new people can record and publish a post in under 3 minutes without help | Test cases in `uat-test-cases.md`, run with people who have never used the app | `uat-results.md` (see the status below) |
+| 6. User testing | NFR-01: new people can record and publish a post in under 3 minutes without help | Test cases in `uat-test-cases.md`, run with people who have never used the app | None, because the sessions were not run (see below) |
 
 ## Automated API tests
 
@@ -42,7 +42,7 @@ We do not test the operating system, the browser itself, or how the app behaves 
 - At least 3 people who have never used VoiceThread each follow the test cases in `uat-test-cases.md`. Test 4 is the NFR-01 check: record and publish a post in under 3 minutes, without help.
 - Each person is told what we record, that they can stop at any time, and that their account and recordings will be deleted afterwards.
 - For every person we write down the tasks, the time each task took, the problems and what we fixed.
-- **Status:** the sessions have not been run at the time of writing. If fewer than 3 people take part, we report the real number and say that NFR-01 is only partly checked.
+- **Status:** the sessions were not run because there was no time. NFR-01 is therefore not verified, and [traceability.md](traceability.md) says "Not tested". The test cases are ready, so the sessions can be run later.
 
 ## What counts as a pass
 
@@ -56,7 +56,7 @@ We do not test the operating system, the browser itself, or how the app behaves 
 |------|-----|
 | Test plan, traceability table, coverage and tests 18 to 23 | Yousif |
 | Browser tests T01 to T68 and the fixes after them | Rayyan |
-| User testing test cases, and the sessions with Yousif | Layla |
+| User testing test cases | Layla |
 | Performance script and the first 17 API tests | Amin |
 
 ## Known limits

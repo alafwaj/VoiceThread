@@ -7,9 +7,9 @@ This page links every requirement in [requirements.md](../requirements.md) (32 f
 Results come from four sources:
 
 - **API** is one of the 23 automated tests in `server/test/api.test.js`, run with `npm test`. The numbers are listed in the last section. Result on 8 December 2026: **23 of 23 pass**. Tests 18 to 23 were added on 8 December to cover gaps found by the coverage run (see [coverage.md](coverage.md)).
-- **T** is one of the 68 browser tests T01 to T68 in [test-results.md](test-results.md). T01 to T65 were run by hand in Chrome on 7 December 2026 against `main`, and T66 to T68 on 8 December 2026.
+- **T** is one of the 68 browser tests T01 to T68 in [test-results.md](test-results.md). They were run in a real Chrome browser that a script drove (see [test-results.md](test-results.md)). T01 to T65 were run on 7 December 2026 against `main`, and T66 to T68 on 8 December 2026.
 - **Inspection** is a check of the code or a script run for requirements that a normal test cannot show.
-- **User testing** will be added when the sessions with people outside the team are done (issue #139).
+- **User testing** (issue #139) was not run, so it gives no results here.
 
 | Result | Meaning |
 |--------|---------|
@@ -66,7 +66,7 @@ Results come from four sources:
 
 | ID | Requirement | Check | Result | Notes |
 |----|-------------|-------|--------|-------|
-| NFR-01 | At least 3 new testers record and publish a post in under 3 minutes, without help | User testing | Not tested | The sessions with people outside the team (issue #139) are not done yet. This row will be filled in from [uat-results.md](uat-results.md). |
+| NFR-01 | At least 3 new testers record and publish a post in under 3 minutes, without help | User testing | Not tested | The sessions with people outside the team (issue #139) were not run because there was no time, so NFR-01 is not verified. |
 | NFR-02 | Usable from 360 px to 1440 px without sideways scrolling | T01 to T68 | Partly tested | All browser tests used one width, 430 px. 360 px and 1440 px were not tested. |
 | NFR-03 | Everything works by keyboard alone, has a text label, and does not rely on color alone | T31, T38, T63 | Partly tested | Keyboard use was checked on the progress bar (T31), closing a dialog with Esc (T38) and Skip to content (T63, which failed first and was fixed in PR #159). A full keyboard-only walk through the app and a screen reader test were not done. |
 | NFR-04 | Passwords stored only as hashes; the server checks login and ownership before every change | Inspection, API 2, 10, 14, 16, 19, 22 | Passed | `server/src/services/AuthService.js` hashes passwords with scrypt and a random salt. The API tests show the server refuses logged-out requests (2), expired sessions (19), other people's bookmarks (10), non-moderators (14, 22) and deleting someone else's post (16). |
@@ -86,7 +86,7 @@ Results come from four sources:
 ## What is not fully tested, and what we will do
 
 - **FR-08** (listen to the preview), **FR-23** (highlight on the linked recording) and **FR-28** (browser pop-up notification): the main part works, but one part has no test.
-- **NFR-01** depends on the user testing sessions.
+- **NFR-01** needs the user testing sessions, which were not run because there was no time.
 - **NFR-02**, **NFR-03** and **NFR-07** were only tested in one browser at one width, so we do not claim more than that.
 - **NFR-08** needs someone who has not seen the project to follow the README with a timer.
 
