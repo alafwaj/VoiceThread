@@ -7,7 +7,7 @@ This page links every requirement in [requirements.md](../requirements.md) (32 f
 Results come from four sources:
 
 - **API** is one of the 23 automated tests in `server/test/api.test.js`, run with `npm test`. The numbers are listed in the last section. Result on 8 December 2026: **23 of 23 pass**. Tests 18 to 23 were added on 8 December to cover gaps found by the coverage run (see [coverage.md](coverage.md)).
-- **T** is one of the 65 browser tests T01 to T65 in [test-results.md](test-results.md). They were run by hand in Chrome on 7 December 2026 against `main`.
+- **T** is one of the 68 browser tests T01 to T68 in [test-results.md](test-results.md). T01 to T65 were run by hand in Chrome on 7 December 2026 against `main`, and T66 to T68 on 8 December 2026.
 - **Inspection** is a check of the code or a script run for requirements that a normal test cannot show.
 - **User testing** will be added when the sessions with people outside the team are done (issue #139).
 
@@ -22,7 +22,7 @@ Results come from four sources:
 
 | | Passed | Passed after fix | Partly tested | Not tested | Total |
 |---|---|---|---|---|---|
-| Functional (FR) | 25 | 2 | 4 | 1 | 32 |
+| Functional (FR) | 27 | 2 | 3 | 0 | 32 |
 | Non-functional (NFR) | 3 | 0 | 3 | 2 | 8 |
 
 ## Functional requirements
@@ -30,15 +30,15 @@ Results come from four sources:
 | ID | Requirement | API | Browser tests | Result | Notes |
 |----|-------------|-----|---------------|--------|-------|
 | FR-01 | Create an account (unique username and email, password of 8+ characters) | 1, 18 | T01 to T08 | Passed | |
-| FR-02 | Log in with username or email, stay logged in | 2, 19 | T09 to T12, T58, T59 | Passed | |
+| FR-02 | Log in with username or email, stay logged in | 2, 19 | T09 to T12, T14, T58, T59 | Passed | |
 | FR-03 | Log out; pages that need an account send you to Log in | 2 | T13, T14 | Passed after fix | T14 failed: after Log in the app opened the feed, not the page asked for. Fixed in PR #159 and retested. |
 | FR-04 | Profile page: name, photo, bio, follower counts, original posts | 9 | T41, T49 | Passed | |
 | FR-05 | Edit your own name, photo and bio, and nobody else's | 9, 20 | T41 to T46 | Passed | |
-| FR-06 | Record from the microphone, and explain what to do if permission is refused or there is no microphone | | T15 | Partly tested | Recording works (T15). The message for refused permission or a missing microphone has no test. |
+| FR-06 | Record from the microphone, and explain what to do if permission is refused or there is no microphone | | T15, T66, T67 | Passed | T66 blocks the microphone and the page says how to allow it. T67 has no microphone connected and the page says none was found. |
 | FR-07 | Recording shows the time and the 5-minute limit, stops at 5:00, and Post is disabled under 30 seconds | | T15, T16, T19, T65 | Passed after fix | T19 failed: after a quick double tap the length kept counting. Fixed in PR #159 and retested. |
 | FR-08 | Before publishing: listen, record again or discard | | T17, T18 | Partly tested | Re-record (T17) and cancel (T18) are tested. Listening to the preview has no test of its own. |
 | FR-09 | An original post needs a title and 1 to 3 topics; a reply needs neither | 4 | T20 to T23, T25, T26, T29 | Passed | |
-| FR-10 | The server refuses recordings that are too short, too long, too big or the wrong format, and says why | 4 | T16, T65 | Passed | |
+| FR-10 | The server refuses recordings that are too short, too long, too big or the wrong format, and says why | 4 | T16 | Passed | |
 | FR-11 | Delete your own posts and replies; the server refuses anyone else | 16 | T39 | Passed | |
 | FR-12 | Player: play, pause, draggable progress bar, times | 7 | T30, T31 | Passed | |
 | FR-13 | Playback speed 0.5x to 2x, kept after refresh | | T32, T55 | Passed | |
@@ -49,11 +49,11 @@ Results come from four sources:
 | FR-18 | A deleted post leaves a "post deleted" marker so replies keep their place | 16, 17 | T39, T40 | Passed | |
 | FR-19 | Fixed list of topics; each topic page lists its posts, newest first | 9 | T51 | Passed | |
 | FR-20 | Follow and unfollow, but not yourself | 8, 21 | T47, T48 | Passed | |
-| FR-21 | Home feed: original posts only, followed users first, then newest first | 8 | T47 | Passed | |
+| FR-21 | Home feed: original posts only, followed users first, then newest first | 8 | T26, T47 | Passed | |
 | FR-22 | Bookmark and unbookmark; a private Bookmarks page, newest first | 10 | T36 | Passed | |
 | FR-23 | Copy a link to any post; the link opens its thread with that recording highlighted | 6 | T35 | Partly tested | The link is copied and opens the thread (T35, API 6). The highlight on the linked recording has no test. |
 | FR-24 | Data is still there after a refresh or a server restart | | T58, T59, T60 | Passed | |
-| FR-25 | From a selected post, move to the post it answers and to its replies | | | Not tested | No test was written for moving between a post and its parent or replies. |
+| FR-25 | From a selected post, move to the post it answers and to its replies | | T68 | Passed | The buttons for the reply, "Post it answers" and the next reply each select the right post. "Post it answers" is greyed out on the original post. |
 | FR-26 | Like and unlike once per post; every post shows its likes | 11 | T34 | Passed | |
 | FR-27 | Every post shows its listen count; +1 the first time you play it | 11 | T33 | Passed | |
 | FR-28 | Activity page with replies and new followers, a bell dot, and optional browser notifications | 13 | T52 | Partly tested | The Activity list and the bell are tested. The browser pop-up notification has no test. |
@@ -67,12 +67,12 @@ Results come from four sources:
 | ID | Requirement | Check | Result | Notes |
 |----|-------------|-------|--------|-------|
 | NFR-01 | At least 3 new testers record and publish a post in under 3 minutes, without help | User testing | Not tested | The sessions with people outside the team (issue #139) are not done yet. This row will be filled in from [uat-results.md](uat-results.md). |
-| NFR-02 | Usable from 360 px to 1440 px without sideways scrolling | T01 to T65 | Partly tested | All browser tests used one width, 430 px. 360 px and 1440 px were not tested. |
+| NFR-02 | Usable from 360 px to 1440 px without sideways scrolling | T01 to T68 | Partly tested | All browser tests used one width, 430 px. 360 px and 1440 px were not tested. |
 | NFR-03 | Everything works by keyboard alone, has a text label, and does not rely on color alone | T31, T38, T63 | Partly tested | Keyboard use was checked on the progress bar (T31), closing a dialog with Esc (T38) and Skip to content (T63, which failed first and was fixed in PR #159). A full keyboard-only walk through the app and a screen reader test were not done. |
 | NFR-04 | Passwords stored only as hashes; the server checks login and ownership before every change | Inspection, API 2, 10, 14, 16, 19, 22 | Passed | `server/src/services/AuthService.js` hashes passwords with scrypt and a random salt. The API tests show the server refuses logged-out requests (2), expired sessions (19), other people's bookmarks (10), non-moderators (14, 22) and deleting someone else's post (16). |
 | NFR-05 | Feed of 20 posts under 2 s; thread of 100 replies under 3 s | `npm run perf` | Passed | Feed median 1.5 ms (slowest 3.1 ms); thread median 2.6 ms (slowest 6.7 ms). The numbers are in Section 4.5 of the report. |
 | NFR-06 | No reply saved without a valid parent; a failed upload leaves no half-saved post or orphaned audio | API 4, 5, 23 | Passed | API 4 checks that refused uploads leave no audio file. API 5 checks that a reply to a post that does not exist is refused (404). API 23 makes the save fail on purpose, for a post and for a reply, and checks that the user gets an error message, no audio file is left, and no post or reply is saved. |
-| NFR-07 | Every feature works in current Chrome and Edge on Windows | T01 to T65 | Partly tested | All browser tests used Google Chrome. Edge was not tested, and the operating system was not recorded. |
+| NFR-07 | Every feature works in current Chrome and Edge on Windows | T01 to T68 | Partly tested | All browser tests used Google Chrome. Edge was not tested, and the operating system was not recorded. |
 | NFR-08 | A new team member can get the project running in under 15 minutes from the README | | Not tested | Nobody has timed a fresh setup from the README. The README steps are short (install Node 22.12 or newer, `npm install`, `npm run dev`). |
 
 ## Failed tests and fixes
@@ -85,8 +85,7 @@ Results come from four sources:
 
 ## What is not fully tested, and what we will do
 
-- **FR-25** (move to the parent post and to replies): no test. To be tested by hand or marked as not tested in the final report.
-- **FR-06** (refused microphone or no microphone), **FR-08** (listen to the preview), **FR-23** (highlight on the linked recording) and **FR-28** (browser pop-up notification): the main part works, but one part has no test.
+- **FR-08** (listen to the preview), **FR-23** (highlight on the linked recording) and **FR-28** (browser pop-up notification): the main part works, but one part has no test.
 - **NFR-01** depends on the user testing sessions.
 - **NFR-02**, **NFR-03** and **NFR-07** were only tested in one browser at one width, so we do not claim more than that.
 - **NFR-08** needs someone who has not seen the project to follow the README with a timer.
