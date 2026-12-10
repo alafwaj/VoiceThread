@@ -11,7 +11,7 @@ Verification asks whether we built VoiceThread right: does it do what [requireme
 | Browser tests | What a person sees and does, in Chrome at 430 px | 68 tests | 65 passed first time, 3 failed and were fixed |
 | Performance script | NFR-05: feed and long thread | 2 requests | Both far under the limits |
 | Code inspection | NFR-04 and the cleanup behind NFR-06 | 2 checks | Passed |
-| User testing | NFR-01: new people can record and publish a post | Planned with at least 3 people | Not run yet (see below) |
+| User testing | NFR-01: new people can record and publish a post | Planned with at least 3 people | Not run (see below) |
 
 ## Automated API tests and coverage
 
@@ -42,7 +42,7 @@ Coverage also showed one function that nothing calls (`findFollowedIds` in `Foll
 
 ## Browser tests
 
-Coverage only measures the server, so we tested the interface by hand. We ran 68 tests, T01 to T68, in Google Chrome at 430 px width, on a new database with four test accounts. Each test has an action, an expected result and the result we saw. Error messages in the results are copied from the screen. T66 to T68 were added for requirements that had no test (FR-06 and FR-25).
+Coverage only measures the server, so we tested the interface in a real browser. We ran 68 tests, T01 to T68, in Google Chrome at 430 px width, with a script that drives the browser, on a new database with four test accounts. Each test has an action, an expected result and the result we saw. Error messages in the results are copied from the screen. T66 to T68 were added for requirements that had no test (FR-06 and FR-25).
 
 65 tests passed the first time and 3 failed. We fixed all three in pull request #159 and ran them again.
 
@@ -80,7 +80,7 @@ The non-functional requirements that passed:
 
 NFR-01 says at least 3 people who have never used the app must be able to record and publish a post in under 3 minutes without help. Layla wrote the test cases for this in `uat-test-cases.md`: 11 main tasks that take about 25 minutes, 9 extra tasks, a consent script and a results sheet. Test 4 is the timed one. Testers are told what we record and that their accounts and recordings will be deleted afterwards. Because the app has no way to delete an account, we planned to back up the data folders before the first tester and put them back after the last one.
 
-At the time of writing the sessions have not been run, so we have no results to report and NFR-01 stays "Not tested". We have not claimed a result that we do not have.
+We did not run the sessions because we did not have enough time, so we have no results to report and NFR-01 stays "Not tested". We have not claimed a result that we do not have.
 
 ## What testing found, and what we would do next
 
@@ -90,7 +90,7 @@ Limits of our testing:
 
 - The browser tests used one browser at one width, so they do not show that Edge or other screen sizes work.
 - Coverage shows that code ran, not that it is right, and it does not cover the interface.
-- The browser tests are manual, so they take hours to repeat and may differ slightly between people.
+- The browser tests are not part of `npm test`, so they only run when someone repeats them.
 - We have no results from users outside the team.
 
-If we had more time, we would run the user testing first, because it is the only way to check NFR-01 and it can change the design. We would automate the browser tests so that they run on every change, and we would repeat them in Edge and at the widest and narrowest screen sizes.
+If we had more time, we would run the user testing first, because it is the only way to check NFR-01 and it can change the design. We would make the browser tests part of the automatic test run so that they run on every change, and we would repeat them in Edge and at the widest and narrowest screen sizes.
