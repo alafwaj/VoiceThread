@@ -1,8 +1,8 @@
 # UML diagrams
 
-UML diagrams of VoiceThread for Course Phase 1. They are written in Mermaid, so GitHub draws them when you open each file. Every diagram is built from `docs/requirements.md` and `docs/design.md` and uses the same names, numbers and IDs.
+UML diagrams of VoiceThread. The use case, class and component diagrams are written in Mermaid, so GitHub draws them when you open each file. The final sequence diagrams are draw.io images. Every diagram is built from `docs/requirements.md` and `docs/design.md` and uses the same names, numbers and IDs.
 
-These diagrams describe the planned design. Nothing in them is built yet. They are updated in Sprint 3 to match the code that is actually written.
+The class and component diagrams and the seven final sequence diagrams match the code as built in Sprint 3. The three Mermaid sequence diagrams are the Sprint 2 versions, kept to show the design before it was built.
 
 | Diagram | File | What it shows | Covers |
 |---|---|---|---|
@@ -24,11 +24,9 @@ The architecture diagram is in section 2 of `docs/design.md`. The sequence diagr
 
 The seven final sequence diagrams were drawn in Sprint 3 from the code in `server/src`, so every route, method name and error message in them matches the app as built. Their editable source is [voicethread-sequence.drawio](voicethread-sequence.drawio), with one page per diagram (open it at app.diagrams.net). The three older files (`sequence-create-post.md`, `sequence-reply.md` and `sequence-load-thread.md`) stay as the Sprint 2 versions, which show the design before it was built. Following, bookmarks, search, reports and notifications have no diagram of their own because they follow the same route, service, repository and database pattern.
 
-## Planned for later
+## Not drawn
 
-These are added in Sprint 3 with the final documentation:
-
-- Activity diagrams for publishing a post, replying, and exploring a conversation.
+The activity diagrams planned in Sprint 1 were not drawn, because the seven final sequence diagrams show the same flows step by step.
 
 ## Points to settle in Sprint 2
 
