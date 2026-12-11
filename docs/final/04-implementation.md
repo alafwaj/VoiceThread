@@ -59,7 +59,7 @@ In the final week the instructor's feedback added FR-32: the author can allow do
 
 Routes, services and repositories live in separate folders, and SQL appears only in repositories. Services report problems with one error type, `AppError`, and one handler formats them all. Section 10 of CONTRIBUTING.md sets the comment standard: every file starts with what it does and which FRs it covers. Nothing reaches `main` without a reviewed pull request.
 
-`server/test/api.test.js` has 17 tests that call the API the way the browser does, and each one is named after the FRs it checks. All 17 pass (`npm test`). The traceability matrix ([docs/testing/traceability.md](../testing/traceability.md)) links each requirement to its tests.
+`server/test/api.test.js` has 23 tests that call the API the way the browser does, and each one is named after the FR or NFR it checks. All 23 pass (`npm test`). The traceability matrix ([docs/testing/traceability.md](../testing/traceability.md)) links each requirement to its tests.
 
 ## 4.5 Performance (NFR-05)
 
