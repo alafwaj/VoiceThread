@@ -1,4 +1,5 @@
-// /api/auth: no login check (component.md).
+// /api/auth: no login check (component.md), except changing the password,
+// which needs one (FR-31).
 import { Router } from 'express';
 import { AuthService } from '../services/AuthService.js';
 import { publicUser } from '../services/UserService.js';

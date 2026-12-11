@@ -1,6 +1,7 @@
 // One original post or reply, laid out like Rayyan's Figma: the speaker and
 // date, the player, then likes, replies and share on the left and listens on
-// the right. Bookmark, report and delete are in the "more" menu (⋯).
+// the right (FR-26, FR-27). Bookmark is in the row and in the "more" menu (⋯),
+// with download (FR-32), report, and "Delete post", shown only to the author (FR-11).
 // Every icon button has a text label for screen readers (NFR-03).
 import { useEffect, useRef, useState } from 'react';
 import { api, audioUrl, shortDate } from '../api.js';
@@ -8,8 +9,8 @@ import { go, linkTo, shareLink } from '../router.js';
 import Avatar from './Avatar.jsx';
 import Player from './Player.jsx';
 import ReportDialog from './ReportDialog.jsx';
-import { useToast } from './Toast.jsx';
-import { BookmarkIcon, ChatIcon, FlagIcon, HeadphonesIcon, HeartIcon, MoreIcon, ShareIcon, TrashIcon } from './Icons.jsx';
+import { useNotice, useToast } from './Toast.jsx';
+import { BookmarkIcon, ChatIcon, DownloadIcon, FlagIcon, HeadphonesIcon, HeartIcon, MoreIcon, ShareIcon, TrashIcon } from './Icons.jsx';
 
 function compact(n) {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace('.0', '')}M`;
@@ -51,13 +52,15 @@ function MoreMenu({ items }) {
 
 export default function PostCard({ post, me, showOpenThread = true, onChange, onDeleted }) {
   const toast = useToast();
+  const notice = useNotice();
+  const [gone, setGone] = useState(false);
   const [bookmarked, setBookmarked] = useState(post.bookmarked);
   const [liked, setLiked] = useState(post.liked);
   const [likes, setLikes] = useState(post.likeCount ?? 0);
   const [listens, setListens] = useState(post.listenCount ?? 0);
   const [reporting, setReporting] = useState(false);
 
-  if (post.isDeleted) {
+  if (post.isDeleted || gone) {
     return (
       <article className="post post-deleted" aria-label="Deleted post">
         <p>Post deleted</p>
@@ -118,12 +121,27 @@ export default function PostCard({ post, me, showOpenThread = true, onChange, on
   }
 
   const label = post.title ? `"${post.title}" by ${author.username}` : `reply by ${author.username}`;
+  function download() {
+    // A link with the download route makes the browser save the file.
+    const a = document.createElement('a');
+    a.href = `/api/posts/${post.id}/download`;
+    a.download = '';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function stopped() {
+    setGone(true);
+    notice('This post was deleted while you were listening. Playback stopped.', 'warning');
+  }
+
   const menu = [
     { label: bookmarked ? 'Remove bookmark' : 'Bookmark', icon: <BookmarkIcon filled={bookmarked} />, onClick: toggleBookmark },
-    mine
-      ? { label: 'Delete', icon: <TrashIcon />, onClick: remove, danger: true }
-      : { label: 'Report', icon: <FlagIcon />, onClick: () => setReporting(true) },
-  ];
+    (mine || post.allowDownloads) && { label: 'Download', icon: <DownloadIcon />, onClick: download },
+    !mine && { label: 'Report', icon: <FlagIcon />, onClick: () => setReporting(true) },
+    mine && { label: 'Delete post', icon: <TrashIcon />, onClick: remove, danger: true },
+  ].filter(Boolean);
 
   return (
     <article className="post" aria-label={label}>
@@ -149,7 +167,8 @@ export default function PostCard({ post, me, showOpenThread = true, onChange, on
         </ul>
       )}
 
-      <Player src={audioUrl(post.id)} duration={post.durationSeconds} label={label} seed={post.id} onFirstPlay={countListen} />
+      <Player src={audioUrl(post.id)} duration={post.durationSeconds} label={label} seed={post.id} onFirstPlay={countListen}
+        postId={post.id} onGone={stopped} />
 
       <footer className="post-actions">
         <button type="button" className={`action${liked ? ' action-on' : ''}`} onClick={toggleLike} aria-pressed={liked}
@@ -163,6 +182,10 @@ export default function PostCard({ post, me, showOpenThread = true, onChange, on
         </button>
         <button type="button" className="action" onClick={copyLink} aria-label="Copy link to this post" title="Share">
           <ShareIcon />
+        </button>
+        <button type="button" className={`action${bookmarked ? ' action-on-ink' : ''}`} onClick={toggleBookmark} aria-pressed={bookmarked}
+          aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark'} title={bookmarked ? 'Remove bookmark' : 'Bookmark'}>
+          <BookmarkIcon filled={bookmarked} />
         </button>
         <MoreMenu items={menu} />
         <span className="action-gap" />

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api.js';
 import { go, linkTo, useRoute } from './router.js';
-import { ToastProvider } from './components/Toast.jsx';
+import { NoticeSlot, ToastProvider } from './components/Toast.jsx';
 import Avatar from './components/Avatar.jsx';
 import Menu from './components/Menu.jsx';
 import { BellIcon, HomeIcon, MenuIcon, MicIcon, SearchIcon, WaveIcon } from './components/Icons.jsx';
@@ -151,8 +151,9 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <a className="skip" href="#main">Skip to content</a>
-      {route.name !== 'profile' && route.name !== 'settings' && (
+      {/* The router uses the address after #, so the link moves focus itself instead of changing it. */}
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
+      {route.name !== 'profile' && route.name !== 'settings' && route.name !== 'record' && (
       <header className="topbar">
         <button type="button" className="icon-btn" onClick={() => setMenuOpen(true)} aria-label="Open the menu" aria-expanded={menuOpen}><MenuIcon /></button>
         <a href={linkTo('/feed')} className="wordmark" aria-label="VoiceThread home">Voice <span>Thread</span></a>
@@ -162,7 +163,8 @@ export default function App() {
       </header>
       )}
       {menuOpen && <Menu me={me} onClose={() => setMenuOpen(false)} />}
-      <main id="main" className="content">
+      <main id="main" className="content" tabIndex={-1}>
+        <NoticeSlot />
         <Page route={route} me={me} setMe={setMe} logout={logout} onSeen={onSeen} />
       </main>
       <NavBar route={route} me={me} />

@@ -1,6 +1,6 @@
 // Checks the API against the requirements. Run with: npm test -w server
 // Uses a throwaway database and folders, so it never touches real data.
-import { test, before, after } from 'node:test';
+import { test, before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,6 +13,7 @@ process.env.VT_PHOTO_DIR = join(dir, 'photos');
 
 const { createApp } = await import('../src/app.js');
 const { db } = await import('../src/db.js');
+const { PostRepository } = await import('../src/repositories/PostRepository.js');
 let server, base;
 
 before(async () => {
@@ -84,7 +85,7 @@ test('FR-02 and FR-03: log in by username or email, log out ends the session', a
   assert.equal((await c('GET', '/posts/feed')).status, 401, 'pages that need an account refuse');
 });
 
-test('Settings: change password checks the old one and logs out other devices', async () => {
+test('FR-31: change password checks the old one and logs out other devices', async () => {
   const other = client();
   await other('POST', '/auth/login', { usernameOrEmail: 'omar', password: 'password1' });
   assert.equal((await omar('POST', '/auth/password', { currentPassword: 'nope', newPassword: 'newpassword1' })).status, 400);
@@ -181,7 +182,7 @@ test('FR-22: bookmarks are private and newest first', async () => {
   assert.deepEqual((await omar('GET', '/bookmarks')).body.posts.map((p) => p.id), [rootId]);
 });
 
-test('Likes and listens are real counts', async () => {
+test('FR-26 and FR-27: likes and listens are real counts', async () => {
   assert.equal((await omar('POST', `/posts/${rootId}/like`)).body.post.likeCount, 1);
   await omar('POST', `/posts/${rootId}/like`);
   const liked = (await amin('POST', `/posts/${rootId}/like`)).body.post;
@@ -196,7 +197,7 @@ test('Likes and listens are real counts', async () => {
   assert.equal(t.liked, true);
 });
 
-test('B-18: search finds users, post titles and topics', async () => {
+test('FR-29: search finds users, post titles and topics', async () => {
   const r = (await omar('GET', '/search?q=first')).body;
   assert.deepEqual(r.posts.map((p) => p.id), [rootId]);
   assert.equal((await omar('GET', '/search?q=ami')).body.users[0].username, 'amin');
@@ -205,16 +206,35 @@ test('B-18: search finds users, post titles and topics', async () => {
   assert.equal((await client()('GET', '/search?q=a')).status, 401);
 });
 
-test('Notifications show replies to my posts and new followers', async () => {
+test('FR-28: notifications show replies to my posts and new followers', async () => {
   const list = (await amin('GET', '/notifications')).body.notifications;
   assert.ok(list.some((n) => n.type === 'reply' && n.username === 'omar' && n.parentId === rootId));
   assert.ok(list.some((n) => n.type === 'follow' && n.username === 'omar'));
   assert.ok(!list.some((n) => n.username === 'amin'), 'my own replies are not notifications');
 });
 
-test('B-20: reports, and only moderators can list them', async () => {
+test('FR-30: reports, and only moderators can list them', async () => {
   assert.equal((await omar('POST', '/reports', { postId: rootId, reason: 'Spam content' })).status, 201);
   assert.equal((await omar('GET', '/reports')).status, 403);
+});
+
+test('FR-32: downloads are off by default and only the author can turn them on', async () => {
+  assert.equal((await amin('GET', `/posts/${rootId}`)).body.post.allowDownloads, false, 'off by default');
+  assert.equal((await omar('GET', `/posts/${rootId}/download`)).status, 403, 'others cannot download');
+  const own = await amin('GET', `/posts/${rootId}/download`);
+  assert.equal(own.status, 200, 'the author can always download');
+  assert.equal(own.body.byteLength, 2000);
+
+  const form = recording({ title: 'Free to download' });
+  form.append('allowDownloads', 'true');
+  const open = (await amin('POST', '/posts', form)).body.post;
+  assert.equal(open.allowDownloads, true);
+  const res = await fetch(`${base}/posts/${open.id}/download`);
+  assert.equal(res.status, 401, 'downloads need a login');
+  const other = await omar('GET', `/posts/${open.id}/download`);
+  assert.equal(other.status, 200, 'others can download when it is on');
+  assert.equal((await amin('DELETE', `/posts/${open.id}`)).status, 200);
+  assert.equal((await omar('GET', `/posts/${open.id}/download`)).status, 404, 'a deleted post cannot be downloaded');
 });
 
 test('FR-11 and FR-18: only the author deletes; the marker keeps the tree', async () => {
@@ -230,4 +250,92 @@ test('FR-11 and FR-18: only the author deletes; the marker keeps the tree', asyn
   assert.equal((await omar('GET', '/bookmarks')).body.posts.length, 0, 'bookmarks removed');
   assert.equal(t.post.likeCount, 0, 'likes removed');
   assert.ok(!(await omar('GET', '/posts/feed')).body.posts.some((p) => p.id === rootId));
+});
+
+test('FR-18: deleted while listening, the player can see that a post was deleted', async () => {
+  const res = await omar('GET', `/posts/${rootId}`);
+  assert.equal(res.status, 200);
+  assert.equal(res.body.post.isDeleted, true, 'the player stops when this turns true');
+  assert.equal((await omar('GET', '/posts/999999')).status, 404);
+});
+
+test('FR-01: usernames must be 3 to 30 letters, numbers, dots or underscores', async () => {
+  for (const username of ['ab', 'bad name', 'a'.repeat(31), 'no@sign']) {
+    const res = await client()('POST', '/auth/register', { username, email: 'u@x.com', password: 'password1' });
+    assert.equal(res.status, 400, `"${username}" is refused`);
+    assert.match(res.body.error, /3 to 30 letters/);
+  }
+});
+
+test('FR-02: an expired session is refused and removed', async () => {
+  const sam = client();
+  await sam('POST', '/auth/register', { username: 'sam', email: 's@x.com', password: 'password1' });
+  assert.equal((await sam('GET', '/posts/feed')).status, 200, 'a new session works');
+  const samSessions = `FROM sessions WHERE user_id = (SELECT id FROM users WHERE username = 'sam')`;
+  db.prepare(`UPDATE sessions SET expires_at = datetime('now', '-1 day') WHERE user_id = (SELECT id FROM users WHERE username = 'sam')`).run();
+  assert.equal((await sam('GET', '/posts/feed')).status, 401, 'an old session no longer logs in');
+  assert.equal(Number(db.prepare(`SELECT COUNT(*) AS n ${samSessions}`).get().n), 0, 'the old session is deleted');
+});
+
+test('FR-05: a profile photo can be added and removed, and only images are accepted', async () => {
+  const withFile = (type, name) => {
+    const form = new FormData();
+    form.append('photo', new Blob([new Uint8Array(500).fill(3)], { type }), name);
+    return form;
+  };
+  const added = await amin('PATCH', '/users/me', withFile('image/png', 'me.png'));
+  assert.equal(added.status, 200);
+  const file = added.body.user.photo;
+  assert.ok(file, 'the profile now has a photo');
+  assert.equal((await fetch(`${base}/photos/${file}`)).status, 200, 'profile photos are public');
+  const bad = await amin('PATCH', '/users/me', withFile('text/plain', 'notes.txt'));
+  assert.equal(bad.status, 400);
+  assert.equal(bad.body.error, 'The photo must be a JPEG, PNG, WebP or GIF image.');
+  const remove = new FormData();
+  remove.append('removePhoto', 'true');
+  assert.equal((await amin('PATCH', '/users/me', remove)).body.user.photo, null, 'the photo is removed');
+  assert.equal(readdirSync(process.env.VT_PHOTO_DIR).length, 0, 'the old file is deleted');
+  assert.equal((await fetch(`${base}/photos/${file}`)).status, 404);
+});
+
+test('FR-20: unfollowing removes the follow', async () => {
+  assert.equal((await omar('GET', `/users/${aminId}`)).body.user.isFollowing, true, 'Omar follows Amin from the earlier test');
+  assert.equal((await omar('DELETE', `/follows/${aminId}`)).status, 200);
+  const profile = (await omar('GET', `/users/${aminId}`)).body.user;
+  assert.equal(profile.isFollowing, false);
+  assert.equal(profile.followers, 0);
+  assert.deepEqual((await omar('GET', `/users/${omarId}/following`)).body.users, []);
+});
+
+test('FR-30: a moderator sees open reports and marks them resolved', async () => {
+  const mona = client();
+  await mona('POST', '/auth/register', { username: 'mona', email: 'm@x.com', password: 'password1' });
+  db.prepare(`UPDATE users SET role = 'moderator' WHERE username = 'mona'`).run();
+  const post = (await amin('POST', '/posts', recording({ title: 'Please check me' }))).body.post;
+  assert.equal((await omar('POST', '/reports', { postId: post.id, reason: 'Spam content' })).status, 201);
+  const report = (await mona('GET', '/reports')).body.reports.find((r) => r.postId === post.id);
+  assert.ok(report, 'the moderator sees the report');
+  assert.equal(report.reason, 'Spam content');
+  assert.equal(report.postTitle, 'Please check me');
+  assert.equal((await omar('POST', `/reports/${report.id}/resolve`)).status, 403, 'members cannot resolve');
+  assert.equal((await mona('POST', `/reports/${report.id}/resolve`)).status, 200);
+  assert.ok(!(await mona('GET', '/reports')).body.reports.some((r) => r.id === report.id), 'a resolved report is no longer open');
+  assert.equal((await mona('POST', '/reports/999999/resolve')).status, 404, 'a report that does not exist');
+});
+
+test('NFR-06: if saving fails, the audio file is removed and no post or reply is left', async () => {
+  const parent = (await amin('POST', '/posts', recording({ title: 'Parent for a failing reply' }))).body.post;
+  const filesBefore = readdirSync(process.env.VT_AUDIO_DIR).length;
+  const postsBefore = (await omar('GET', `/users/${aminId}/posts`)).body.posts.length;
+  const failing = mock.method(PostRepository, 'create', () => { throw new Error('disk full'); });
+  const quiet = mock.method(console, 'error', () => {});
+  const post = await amin('POST', '/posts', recording({ title: 'Will fail' }));
+  const reply = await omar('POST', `/posts/${parent.id}/replies`, recording());
+  failing.mock.restore();
+  quiet.mock.restore();
+  assert.equal(post.status, 500, 'the user gets an error message, not a crash');
+  assert.equal(reply.status, 500);
+  assert.equal(readdirSync(process.env.VT_AUDIO_DIR).length, filesBefore, 'no orphaned audio file');
+  assert.equal((await omar('GET', `/users/${aminId}/posts`)).body.posts.length, postsBefore, 'no half-saved post');
+  assert.equal((await omar('GET', `/posts/${parent.id}/thread`)).body.tree.children.length, 0, 'no half-saved reply');
 });

@@ -1,4 +1,4 @@
-// The only code that reads or writes the likes table.
+// The only code that reads or writes the likes table (FR-26).
 import { db } from '../db.js';
 
 export const LikeRepository = {

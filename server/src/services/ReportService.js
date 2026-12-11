@@ -1,4 +1,4 @@
-// Reporting a post (backlog B-20, an extra). Only moderators see and resolve reports.
+// Reporting a post (FR-30, backlog B-20). Only moderators see and resolve reports.
 import { ReportRepository } from '../repositories/ReportRepository.js';
 import { PostRepository } from '../repositories/PostRepository.js';
 import { UserRepository } from '../repositories/UserRepository.js';

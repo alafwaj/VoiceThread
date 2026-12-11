@@ -1,4 +1,5 @@
-// Posts, replies and the conversation tree (FR-06 to FR-18, FR-21, FR-23, FR-25).
+// Posts, replies, the conversation tree, likes and listens
+// (FR-06 to FR-18, FR-21, FR-23, FR-25 to FR-27) and downloads (FR-32).
 import { PostRepository } from '../repositories/PostRepository.js';
 import { AudioRepository } from '../repositories/AudioRepository.js';
 import { TopicRepository } from '../repositories/TopicRepository.js';
@@ -29,6 +30,13 @@ function checkRecording(audio, durationSeconds) {
   return { baseType, seconds: Math.min(MAX_SECONDS, Math.round(seconds)) };
 }
 
+// Form fields arrive as text, so the switch sends "true" when it is on.
+function isOn(value) {
+  return value === true || value === 'true' || value === '1' || value === 'on';
+}
+
+const EXTENSIONS = { 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a' };
+
 // TreeNode: one post with the replies under it (Composite pattern, class.md).
 function buildTree(posts) {
   const nodes = new Map(posts.map((p) => [p.id, { post: p, children: [] }]));
@@ -42,7 +50,7 @@ function buildTree(posts) {
 }
 
 export const PostService = {
-  publish(authorId, audio, { title, description, topicIds, durationSeconds }) {
+  publish(authorId, audio, { title, description, topicIds, durationSeconds, allowDownloads }) {
     const { baseType, seconds } = checkRecording(audio, durationSeconds);
     title = String(title ?? '').trim();
     description = String(description ?? '').trim();
@@ -58,7 +66,9 @@ export const PostService = {
     const fileName = AudioRepository.saveFile(audio.buffer, baseType);
     try {
       return transaction(() => {
-        const id = PostRepository.create({ authorId, title, description, audioFile: fileName, audioType: baseType, durationSeconds: seconds });
+        const id = PostRepository.create({
+          authorId, title, description, audioFile: fileName, audioType: baseType, durationSeconds: seconds, allowDownloads: isOn(allowDownloads),
+        });
         TopicRepository.setPostTopics(id, ids);
         return PostRepository.findById(id, authorId);
       });
@@ -69,7 +79,7 @@ export const PostService = {
   },
 
   // FR-14: a reply answers one exact post, which must exist and not be deleted (NFR-06).
-  reply(parentId, authorId, audio, { durationSeconds }) {
+  reply(parentId, authorId, audio, { durationSeconds, allowDownloads }) {
     const parent = PostRepository.findRowById(parentId);
     if (!parent) throw new AppError(404, 'The post you are answering does not exist.');
     if (parent.is_deleted) throw new AppError(400, 'You cannot reply to a deleted post.');
@@ -79,7 +89,7 @@ export const PostService = {
       return transaction(() => {
         const id = PostRepository.create({
           authorId, parentPostId: parent.id, rootPostId: parent.root_post_id ?? parent.id,
-          audioFile: fileName, audioType: baseType, durationSeconds: seconds,
+          audioFile: fileName, audioType: baseType, durationSeconds: seconds, allowDownloads: isOn(allowDownloads),
         });
         return PostRepository.findById(id, authorId);
       });
@@ -131,6 +141,25 @@ export const PostService = {
     const post = PostRepository.findRowById(postId);
     if (!post || post.is_deleted) throw new AppError(404, 'This post does not exist.');
     PostRepository.addListen(postId);
+  },
+
+  // One post. The player asks for it while playing, so a listener finds out
+  // when the author deletes the post (the post comes back with isDeleted).
+  getPost(postId, viewerId) {
+    const post = PostRepository.findById(postId, viewerId);
+    if (!post) throw new AppError(404, 'This post does not exist.');
+    return post;
+  },
+
+  // FR-32: the author can always download their own recording. Others can
+  // only if the author turned on "Allow downloads" when publishing.
+  getDownload(postId, userId) {
+    const post = PostRepository.findRowById(postId);
+    if (!post || post.is_deleted || !post.audio_file) throw new AppError(404, 'This recording is not available.');
+    if (!post.allow_downloads && post.author_id !== userId) throw new AppError(403, 'The author has not allowed downloads.');
+    const path = AudioRepository.openFile(post.audio_file);
+    if (!path) throw new AppError(404, 'This recording is not available.');
+    return { path, type: post.audio_type, name: `voicethread-${post.id}.${EXTENSIONS[post.audio_type] ?? 'webm'}` };
   },
 
   getFeed(userId, page) {

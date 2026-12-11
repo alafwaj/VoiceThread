@@ -4,18 +4,18 @@ VoiceThread is an audio-first social network. You record a short voice post and 
 
 This is Project 3 for SWEN 360 / CMPE 460 (Software Design and Engineering) at the American University of Bahrain, Fall 2026.
 
-We are in Sprint 2, which ends on November 13, 2026. Assignment 1 was submitted on October 13, 2026. Sprint 2 so far is the detailed design for Assignment 2: the architecture analysis, the class, component and sequence diagrams, high-fidelity wireframes and the ethical design statement. The Phase 2 prototype is a working website that runs locally: accounts, recording and publishing voice posts, voice replies, the conversation tree, the player, profiles, following, the Home feed, topics, bookmarks, sharing links and reporting. It follows the Phase 1 wireframes and the Sprint 2 design.
+We are at the end of Sprint 3, which ends on December 7, 2026. Pull requests are due on December 8, and the final project report is due on December 11. The app is a working website that runs locally: accounts, recording and publishing voice posts, voice replies, the conversation tree, the player, profiles, following, the Home feed, topics, search, bookmarks, likes, listen counts, sharing links, reporting, Activity, changing your password, and downloads. Sprint 3 also added the instructor's Phase 2 feedback (downloads, a notice when a post is deleted while you are listening, and a message after publishing) and matched the final Figma designs. The rest of Sprint 3 is testing and the final report.
 
 ## Team
 
-| Member | Sprint 1 work |
-|---|---|
-| Amin | Team leader, reviewer, and Scrum Master for Sprint 1 (runs the meetings and keeps the process records) |
-| Yousif | Package 1: user stories |
-| Omar | Package 2: functional and non-functional requirements |
-| Yaqoob | Package 3: architecture and initial design |
-| Rayyan | Package 4: wireframes |
-| Layla | Package 5: product backlog and sprint plan |
+| Member | Sprint 1 package | Sprint 3 work |
+|---|---|---|
+| Amin | Team leader, reviewer, and Scrum Master for Sprint 1 | Building the app, the API documentation, and Section 4 (Implementation) of the final report |
+| Yousif | Package 1: user stories | Testing: the test plan, coverage, traceability, user acceptance testing, and Section 5 |
+| Omar | Package 2: functional and non-functional requirements | Scrum Master for Sprint 3, the final requirements, Sections 1 and 3, and putting the final report together |
+| Yaqoob | Package 3: architecture and initial design | Scrum Master for Sprint 2, and Section 2 (Architecture and Design) |
+| Rayyan | Package 4: wireframes | The final designs and wireframes, the user manual, and Section 7 |
+| Layla | Package 5: product backlog and sprint plan | Section 6 (Ethics), the sequence diagrams, and the Sprint 3 burndown |
 
 The course instructor is the Product Owner. The Scrum Master changes every sprint.
 
@@ -73,20 +73,22 @@ Besides the five package cards there are "Everyone" cards that all six of us do 
 | `CONTRIBUTING.md` | Git steps: clone, branch, commit, pull request |
 | `docs/requirements.md` | User stories (Package 1), then functional and non-functional requirements (Package 2) |
 | `docs/design.md` | Technology choice, architecture diagram, database tables, and how the reply tree is stored (Package 3). Section 8 links the Sprint 2 design |
-| `docs/wireframes/` | Wireframes of the main screens, exported from Figma (Package 4) |
-| `docs/uml/` | UML diagrams: use case, class, component, and sequence diagrams |
+| `docs/wireframes/` | The final Figma designs and grey wireframes for every screen, with the Sprint 1 and Sprint 2 versions in archive folders (Package 4) |
+| `docs/uml/` | UML diagrams: use case, class, component, and sequence diagrams, updated to the final code |
+| `docs/api.md` | Every API route, what it takes, and what it returns |
 | `docs/architecture/` | Sprint 2 architecture analysis report and design patterns |
 | `docs/ethics/` | Sprint 2 ethical design statement |
-| `docs/individual/` | Each member's Part 2 individual report for Assignment 2 |
-| `docs/submission/` | The shared Part 1 PDF for Assignment 2 |
 | `docs/backlog.md` | Features for Sprints 2 and 3 in priority order (Package 5) |
 | `docs/process/` | Sprint planning minutes, stand-up log, impediment log |
 | `docs/process/kanban/` | Sprint 1 board screenshots from the beginning, middle, and end of the sprint |
 | `docs/process/sprint-2/` | Sprint 2 planning, stand-ups, impediments, velocity, burndown, board screenshots and the consistency check |
+| `docs/process/sprint-3/` | Sprint 3 planning, stand-ups, metrics, burndown and board screenshots |
+| `docs/testing/` | Where the Sprint 3 test plan and test results go |
+| `docs/final/` | Sections of the final project report |
 | `package.json` | Lists the two halves of the app and the `npm run dev` command that starts both |
-| `client/` | The interface: React, set up with Vite. For now one placeholder page |
-| `server/` | The API server: Node.js with Express. For now one health check route |
-| `shared/` | Code both sides use, such as recording length limits. Empty until Sprint 2 |
+| `client/` | The interface: React, set up with Vite. The pages are in `client/src/pages/` and the shared parts, such as the player and the post card, in `client/src/components/` |
+| `server/` | The API server: Node.js with Express. Routes, services and repositories are in `server/src/`, and the API tests in `server/test/` |
+| `shared/` | Set up for code both sides could use. It only holds a README, because the app did not end up needing shared code |
 
 Each document starts with a short note saying who owns it and how far along it is.
 
@@ -113,4 +115,4 @@ Each sprint needs a planning meeting, at least two stand-ups a week (eight or mo
 
 ## Tech we use
 
-React (set up with Vite) for the interface, Node.js with Express for the server, and SQLite for the database, all running locally. The reasons are in section 1 of `docs/design.md`. The interface and the server are set up. SQLite and the audio folder are added with backlog item B-01 in Sprint 2.
+React (set up with Vite) for the interface, Node.js with Express for the server, and SQLite for the database, all running locally. The reasons are in section 1 of `docs/design.md`. SQLite is the one built into Node.js, so there is no database server to install, and the recordings are saved as files in `server/uploads/`.
