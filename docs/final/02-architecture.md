@@ -76,9 +76,9 @@ The class diagram document (`docs/uml/class.md`) has its own table of what chang
 
 *Figure 3. The services and repositories and the methods they use (Omar, `docs/uml/class.md`).*
 
-![Figure 4: sequence diagram, reply with voice](../uml/sequence-reply.png)
+![Figure 4: sequence diagram, reply with voice](../uml/sequence-05-reply.png)
 
-*Figure 4. Replying with voice, through the middleware, route, `PostService` and repositories (Yousif, `docs/uml/sequence-reply.md`).*
+*Figure 4. Replying with voice in the final code, through the auth check, route, `PostService` and repositories, including the clean-up when saving fails (Layla, `docs/uml/sequence-05-reply.png`).*
 
 ![Figure 5: component diagram](../uml/component.png)
 
@@ -86,12 +86,12 @@ The class diagram document (`docs/uml/class.md`) has its own table of what chang
 
 The class diagrams show what is stored and how the classes relate. The sequence diagram follows one request through the layers. The component diagram shows how the 13 pages, the route groups, the services and the repositories connect.
 
-## References
+## 2.6 References
 
 This section is based on the project's own documents and code:
 
 - `docs/architecture/architecture-analysis.md`, our Sprint 2 architecture report (the comparison and the decision matrix)
-- `docs/uml/class.md`, `docs/uml/component.md` and `docs/uml/sequence-reply.md`, the final class, component and sequence diagrams
+- `docs/uml/class.md`, `docs/uml/component.md` and `docs/uml/sequence-05-reply.png`, the final class, component and sequence diagrams
 - `docs/final/04-implementation.md` and `docs/api.md`, the implementation section and the API documentation
 - `docs/requirements.md`, the requirements (FR and NFR numbers)
 - the code in `server/src` and `client/src`, which we checked for every file and function named above
