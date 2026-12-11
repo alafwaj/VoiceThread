@@ -100,7 +100,7 @@ The 17 website cards were built in Sprint 2 but stayed in To do on the board unt
 |---|---|---|
 | Sprint 1 | 8 (6 before the log started, written from memory on 11 October) | 2 |
 | Sprint 2 | 5 | Stand-ups 2 and 3 were committed late, on 10 and 16 November |
-| Sprint 3 | | |
+| Sprint 3 | 0 (two meetings instead: planning on 3 December and the sprint review on 11 December) | Both meetings have a photo |
 
 ## How the numbers were taken
 

@@ -1,8 +1,9 @@
 # Sprint 3 Planning Minutes
 
-Date: (fill in)
-Present: (fill in)
-Absent: (fill in)
+Date: 3 December 2026, in person
+Present: Amin, Omar, Yaqoob, Yousif, Layla
+Absent: Rayyan
+Proof: proof/2026-12-03-planning.jpg
 Scrum Master: Omar
 Product Owner: course instructor
 
