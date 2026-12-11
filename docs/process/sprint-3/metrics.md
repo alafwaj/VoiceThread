@@ -8,9 +8,9 @@ The sprints are counted by the dates the work was merged:
 |---|---|---|
 | Sprint 1 | 8 to 16 October 2026 | Assignment 1: requirements, design, backlog |
 | Sprint 2 | 17 October to 17 November 2026 | Assignment 2: architecture, UML, high-fidelity design, ethics, and the website |
-| Sprint 3 | 18 November to 11 December 2026 | Final report, testing and documentation |
+| Sprint 3 | 2 to 11 December 2026 | Final report, testing and documentation |
 
-Sprint 2 was planned to end on 13 November, but its last pull requests were merged on 17 November, so its work is counted up to that day.
+Sprint 2 was planned to end on 13 November, but its last pull requests were merged on 17 November, so its work is counted up to that day. Sprint 3 started on 2 December, the day Sprint 2 was graded and the Sprint 3 plan was sent. Nothing was committed or merged between 18 November and 2 December.
 
 ## Commits per member
 

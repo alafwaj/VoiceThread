@@ -26,7 +26,7 @@ Each member was asked to send three answers: what went well in Sprint 3, what di
 |---|---|---|---|
 | Amin | | | |
 | Yaqoob | | | |
-| Omar | | | |
+| Omar | The plan went out on the first day with an owner, branch and reviewer for every task, and most pull requests were reviewed before merging. | We held no stand-ups, so late sections only showed up near the deadline. | Two short stand-ups a week from the first week, and an internal draft deadline a few days before the real one. |
 | Yousif | | | |
 | Rayyan | | | |
 | Layla | | | |

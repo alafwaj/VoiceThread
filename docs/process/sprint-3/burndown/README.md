@@ -2,7 +2,7 @@
 
 ![Sprint 3 burndown](burndown.png)
 
-The chart counts the 29 Sprint 3 cards (#121 to #146 and B-21 to B-24) that were not done at the end of each day, from 18 November to 11 December 2026. The cards have no story points, so it counts cards, like the Sprint 2 burndown. B-19 (Discover) was dropped at the start of the sprint and is not counted.
+The chart counts the 29 Sprint 3 cards (#121 to #146 and B-21 to B-24) that were not done at the end of each day, from 2 to 11 December 2026. The cards have no story points, so it counts cards, like the Sprint 2 burndown. B-19 (Discover) was dropped at the start of the sprint and is not counted.
 
 A card counts as done on the day the pull request that finished it was merged, in Bahrain time. Some cards were closed on the board earlier or later than that, so the merge date is the more accurate one. The numbers are in `burndown.csv`, and `burndown.svg` is the same chart as a vector image.
 
@@ -32,4 +32,4 @@ Not done on the morning of 11 December: #124 to #130 (Omar's process records, Se
 
 ## What the chart shows
 
-The line stays flat for the first two weeks. Sprint 3 started on 18 November, but the plan went to the team on 2 December, the cards were made on 4 December, and the first pull request was merged on 5 December. After that, about half of the cards were done in four days. This is the same pattern as Sprints 1 and 2: the work happened, but it reached GitHub in the last days of the sprint.
+Sprint 3 started on 2 December, when the plan went to the team, and the planning meeting was on 3 December. The cards were made on 4 December and the first pull request was merged on 5 December, the fourth day. About half of the cards were done by 11 December. The rest were the end-of-sprint work (the review, the reflections and the PDF) and the sections that reached GitHub on the last day, which is the same pattern as Sprints 1 and 2.

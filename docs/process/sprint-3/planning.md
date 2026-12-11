@@ -11,7 +11,7 @@ Product Owner: course instructor
 
 Finish and submit the final project report: one PDF of at most 30 pages with a contents page and page numbers, the GitHub link and the demo instructions. Every section shows how VoiceThread changed from Assignment 1 to the final app. Test the app with at least 3 real users before the report is written up.
 
-Dates: Sprint 3 runs from 18 November to 11 December 2026. The report is due on 11 December.
+Dates: Sprint 3 runs from 2 December, the day Sprint 2 was graded and this plan was sent, to 11 December 2026. The report is due on 11 December.
 
 ## Where we started
 
