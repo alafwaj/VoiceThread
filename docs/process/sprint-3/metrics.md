@@ -1,6 +1,6 @@
 # Metrics across the three sprints
 
-Every number here comes from GitHub: the commits on `main`, the merged pull requests and the board. The commands that produce them are at the end, so anyone can check them. The Sprint 3 column is filled in on 9 December, when the sprint's pull requests are merged.
+Every number here comes from GitHub: the commits on `main`, the merged pull requests and the board. The commands that produce them are at the end, so anyone can check them. The Sprint 3 numbers were taken on the morning of 11 December and cover the 16 pull requests merged by then (#141 to #163). This pull request (#148) is not counted in them.
 
 The sprints are counted by the dates the work was merged:
 
@@ -18,13 +18,13 @@ A commit is counted once, for the person who wrote it. Pull requests that were s
 
 | Member | Sprint 1 | Sprint 2 | Sprint 3 | Total |
 |---|---|---|---|---|
-| Amin | 46 | 12 | | |
-| Yaqoob | 7 | 25 | | |
-| Omar | 6 | 9 | | |
-| Yousif | 3 | 5 | | |
-| Rayyan | 3 | 3 | | |
-| Layla | 3 | 3 | | |
-| Team | 68 | 57 | | |
+| Amin | 46 | 12 | 14 | 72 |
+| Yaqoob | 7 | 25 | 2 | 34 |
+| Omar | 6 | 9 | 8 | 23 |
+| Yousif | 3 | 5 | 12 | 20 |
+| Rayyan | 3 | 3 | 11 | 17 |
+| Layla | 3 | 3 | 6 | 12 |
+| Team | 68 | 57 | 53 | 178 |
 
 ```mermaid
 xychart-beta
@@ -42,30 +42,42 @@ xychart-beta
     bar [12, 25, 9, 5, 3, 3]
 ```
 
+```mermaid
+xychart-beta
+    title "Commits per member, Sprint 3"
+    x-axis [Amin, Yaqoob, Omar, Yousif, Rayyan, Layla]
+    y-axis "Commits" 0 --> 50
+    bar [14, 2, 8, 12, 11, 6]
+```
+
+Sprint 3 is the most even of the three sprints. Four members made between 8 and 14 commits, where in Sprint 1 one member made 46 of the 68.
+
 Commits are not the same as effort. Amin's Sprint 1 count includes setting up the repository, the guides and the process records, and his Sprint 2 count includes the whole website in two pull requests (#104 and #105). Some members also made one large commit where others made several small ones.
 
 ## Pull requests and reviews
 
 | Member | Merged, Sprint 1 | Merged, Sprint 2 | Merged, Sprint 3 | Reviews given, Sprint 1 | Reviews given, Sprint 2 | Reviews given, Sprint 3 |
 |---|---|---|---|---|---|---|
-| Amin | 13 | 4 | | 5 | 5 | |
-| Yaqoob | 3 | 12 | | 4 | 0 | |
-| Omar | 1 | 1 | | 2 | 5 | |
-| Yousif | 1 | 2 | | 1 | 1 | |
-| Rayyan | 1 | 1 | | 1 | 0 | |
-| Layla | 2 | 1 | | 1 | 1 | |
-| Team | 21 | 21 | | 14 | 12 | |
+| Amin | 13 | 4 | 5 | 5 | 5 | 5 |
+| Yaqoob | 3 | 12 | 1 | 4 | 0 | 0 |
+| Omar | 1 | 1 | 3 | 2 | 5 | 1 |
+| Yousif | 1 | 2 | 1 | 1 | 1 | 5 |
+| Rayyan | 1 | 1 | 4 | 1 | 0 | 0 |
+| Layla | 2 | 1 | 2 | 1 | 1 | 2 |
+| Team | 21 | 21 | 16 | 14 | 12 | 13 |
 
-"Reviews given" counts the pull requests of other members that a member reviewed on GitHub. Automatic Copilot reviews are not counted.
+"Reviews given" counts the pull requests of other members that a member reviewed on GitHub. Automatic Copilot reviews are not counted. In Sprint 3 Rayyan also checked #147 and #150 in comments and merged #147, but did not submit a GitHub review, so they are not counted here.
 
 | | Sprint 1 | Sprint 2 | Sprint 3 |
 |---|---|---|---|
-| Pull requests merged | 21 | 21 | |
-| Merged without a review from another member | 11 | 10 | |
-| Reviewed only after they were merged | 2 | 1 | |
-| Median time from opening to the first review | 0.6 hours | 2.4 hours | |
-| Median time from opening to merging | 0.2 hours | 0.8 hours | |
-| Longest time from opening to merging | 19 hours | 82 hours (#62, the class diagram) | |
+| Pull requests merged | 21 | 21 | 16 |
+| Merged without a review from another member | 11 | 10 | 3 (#147 and #150 were checked in comments, #156 was not checked) |
+| Reviewed only after they were merged | 2 | 1 | 0 |
+| Median time from opening to the first review | 0.6 hours | 2.4 hours | 0.8 hours |
+| Median time from opening to merging | 0.2 hours | 0.8 hours | 10.1 hours |
+| Longest time from opening to merging | 19 hours | 82 hours (#62, the class diagram) | 75 hours (#158, the test results) |
+
+Sprint 3 is the first sprint where most pull requests had a review before they were merged: 13 of 16, against about half before. Pull requests also stayed open longer before merging (10 hours against under 1), because the reviewer read them instead of merging them at once. Amin and Yousif gave 10 of the 13 reviews, so the review work still sat with two people.
 
 Half of the pull requests in the first two sprints were merged without a review. In Sprint 1 these were mostly the setup and process records Amin added on 11 and 12 October. In Sprint 2 they were the stand-up logs, the website (#104, #105) and the pull requests merged on the last day, 17 November. The reviews that did happen were fast, but most of them were on the last day of each sprint.
 
@@ -76,7 +88,7 @@ Half of the pull requests in the first two sprints were merged without a review.
 | Sprint 1 | 15 (#1 to #15) | 15, all closed by 14 October | 0 | 0 |
 | Sprint 2, documents | 22 (#80 to #99 and two draft cards) | 22, from the Sprint 2 velocity analysis | 0 | 0 |
 | Sprint 2, website | 17 (B-01 to B-17) | 17, built on 15 and 16 November | 0 | 0 |
-| Sprint 3 | 29 (#121 to #146 and B-21 to B-24) | | | B-19 |
+| Sprint 3 | 29 (#121 to #146 and B-21 to B-24) | 15 by the morning of 11 December (see the burndown) | | B-19 |
 
 The cards have no story points, so velocity is counted in cards, as in the Sprint 2 velocity analysis.
 
