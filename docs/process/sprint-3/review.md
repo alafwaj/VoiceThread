@@ -24,9 +24,9 @@ Each member was asked to send three answers: what went well in Sprint 3, what di
 
 | Member | What went well | What did not go well | What to change |
 |---|---|---|---|
-| Amin | | | |
+| Amin | Every change went through a reviewed pull request, and the reviews caught bugs before they reached main. | Most of the work came in the last few days, so the test numbers and the report were rushed. | Set our own deadline a week before the real one, and check the board at every stand-up. |
 | Yaqoob | | | |
 | Omar | The plan went out on the first day with an owner, branch and reviewer for every task, and most pull requests were reviewed before merging. | We held no stand-ups, so late sections only showed up near the deadline. | Two short stand-ups a week from the first week, and an internal draft deadline a few days before the real one. |
-| Yousif | | | |
+| Yousif | Completed the test plan, coverage report, traceability table and six new tests. | My pull request was submitted a day late and some tasks took longer than expected. | Start tasks earlier and review progress regularly to avoid delays. |
 | Rayyan | | | |
-| Layla | | | |
+| Layla | My sequence diagrams and test cases were reviewed, fixed and merged quickly, and the reviews caught real mistakes, like the missing error path and the wrong button name. | I was late with my ethics section, and I made Git mistakes with file names and with uploading straight to main. | Start each task as soon as it is assigned, and check my branch and file names before every commit. |
