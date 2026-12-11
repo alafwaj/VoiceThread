@@ -20,8 +20,9 @@ The code and every document are in one repository: https://github.com/alafwaj/Vo
 - Speed well inside the limits (NFR-05): a feed of 20 posts loads in a median of 1.5 ms against a limit of 2 seconds, and a thread of 100 replies in 2.6 ms against 3 seconds.
 - Full documentation: the requirements and their change log, UML class, component and sequence diagrams, API documentation, a user manual with screenshots, a code comment standard, and a README that explains how to run everything.
 - A visible process: 58 pull requests merged across the three sprints, a Kanban board, planning minutes, stand-up logs, burndown charts and metrics for each sprint (Section 3).
+- User testing with three people outside the team on 11 December. All three signed up, recorded and published a post, found the recording screen intuitive and reliable, and found no bugs. Their ideas (direct messages, a dark mode and more even loading times) are kept for a later version.
 
-What we did not finish: user testing with people outside the team was planned and its test cases were written, but the sessions were not run, so NFR-01 (a new user can publish a post in under 3 minutes) is not tested. Section 5 says this openly.
+What we did not finish: the user testing was shorter than planned and not timed, so NFR-01 (a new user can publish a post in under 3 minutes) is only partly tested. Section 5 says this openly.
 
 ## 1.3 How VoiceThread is built
 
